@@ -61,7 +61,19 @@ JS_TOOL_PACKAGES_PREFIXES = ("@types/", "eslint", "prettier", "typescript", "vit
                              "@electron-forge/", "ts-jest", "@jest/", "jsdom", "happy-dom", "msw", "sass", "less", "stylus", "@sveltejs/",
                              "svelte-check", "vue-tsc", "@vue/", "nuxt", "@nuxt/", "astro", "@astrojs/", "expo", "@expo/", "metro", "react-scripts",
                              "@craco/", "craco", "patch-package", "postinstall-postinstall", "shx", "ncp", "copyfiles", "mkdirp", "wait-on", "open-cli")
-JS_IMPLICIT_PACKAGES = {"react-dom", "next", "typescript", "@types/node", "@types/react", "@types/react-dom", "tslib"}
+JS_IMPLICIT_PACKAGES = {"react-dom", "next", "typescript", "@types/node", "@types/react", "@types/react-dom", "tslib", "prop-types"}
+# peer dependencies of common packages, for when node_modules is not there to say: declared for the package, never imported
+JS_KNOWN_PEERS: dict[str, tuple[str, ...]] = {
+    "next": ("react", "react-dom"), "react-dom": ("react",), "next-auth": ("nodemailer",), "@auth/core": ("nodemailer",),
+    "@redux-devtools/extension": ("redux",), "react-redux": ("redux", "react"), "@reduxjs/toolkit": ("redux",),
+    "redux-thunk": ("redux",), "redux-saga": ("redux",), "@tanstack/react-query": ("react",), "styled-components": ("react", "react-dom"),
+    "@emotion/styled": ("@emotion/react",), "@mui/material": ("@emotion/react", "@emotion/styled"), "react-native": ("react",),
+    "expo": ("react", "react-native"), "@apollo/client": ("graphql",), "graphql-tag": ("graphql",), "typeorm": ("reflect-metadata",),
+    "@nestjs/core": ("reflect-metadata", "rxjs"), "@nestjs/common": ("reflect-metadata", "rxjs"), "@angular/core": ("rxjs", "zone.js"),
+    "eslint-plugin-prettier": ("prettier",), "ts-jest": ("jest",), "pg-promise": ("pg",), "knex": ("pg",), "drizzle-orm": ("pg",),
+}
+# specifiers a bundler or framework resolves itself: Vite virtual modules, Docusaurus aliases, runtime-provided modules
+JS_ALIAS_PREFIXES = ("virtual:", "@site/", "@theme/", "@theme-original/", "@theme-init/", "@generated/", "~icons/", "astro:", "bun:", "cloudflare:")
 
 NODE_BUILTINS = {
     "assert", "async_hooks", "buffer", "child_process", "cluster", "console", "constants", "crypto", "dgram", "diagnostics_channel", "dns",
@@ -78,6 +90,7 @@ class Manifest:
     dir: str = ""  # the folder it governs, relative to the project root ("" = the root)
     dependencies: dict[str, str] = field(default_factory=dict)  # normalized name -> raw spec
     dev_dependencies: dict[str, str] = field(default_factory=dict)
+    implied: set[str] = field(default_factory=set)  # declared names it uses without an import: tools, configs, peers
 
 
 def normalize_py(name: str) -> str:
@@ -169,7 +182,54 @@ def _read_requirements(root: Path) -> list[Manifest]:
     return out
 
 
-def _read_package_json(root: Path) -> Manifest | None:
+_DEPENDENCY_FIELDS = ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies", "name", "version", "description")
+_CONFIG_STRING = re.compile(r"""["'`](@?[\w.-]+(?:/[\w.-]+)*)["'`]""")
+_WORD = re.compile(r"[@\w./:-]+")
+
+
+def _strings(value) -> list[str]:  # noqa: ANN001 - any JSON value
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [s for k, v in value.items() for s in [k, *_strings(v)]]
+    if isinstance(value, list):
+        return [s for v in value for s in _strings(v)]
+    return []
+
+
+def _installed_peers(folder: Path, root: Path, name: str) -> tuple[str, ...]:
+    for base in dict.fromkeys((folder, root)):
+        try:
+            data = json.loads((base / "node_modules" / name / "package.json").read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        return tuple(data.get("peerDependencies", {}) or {})
+    return ()
+
+
+def _implied(data: dict, folder: Path, root: Path, declared: set[str]) -> set[str]:
+    """Declared packages the project uses without importing them: named by a package.json field (`"prettier":
+    "@acme/prettier-config"`), run as a command by a script (`installed-check -v`), named by a string in a tool config
+    (`minify: 'terser'`), or a peer dependency of another declared package (from node_modules, else a known table)."""
+    mentioned: set[str] = set()
+    for key, value in data.items():
+        if key not in _DEPENDENCY_FIELDS:
+            for text in _strings(value):
+                mentioned.update(_WORD.findall(text))
+    for cfg in folder.iterdir() if folder.is_dir() else ():
+        if cfg.is_file() and (".config." in cfg.name or cfg.name.startswith(".") and "rc" in cfg.name):
+            try:
+                mentioned.update(_CONFIG_STRING.findall(cfg.read_text(encoding="utf-8", errors="replace")))
+            except OSError:
+                pass
+    out = {n for n in declared if n in mentioned or any(w.startswith(n + "/") for w in mentioned)}
+    for n in declared:
+        out.update(JS_KNOWN_PEERS.get(n, ()))
+        out.update(_installed_peers(folder, root, n))
+    return out & declared
+
+
+def _read_package_json(root: Path, project_root: Path | None = None) -> Manifest | None:
     pkg = root / "package.json"
     if not pkg.is_file():
         return None
@@ -183,6 +243,8 @@ def _read_package_json(root: Path) -> Manifest | None:
     for key in ("devDependencies", "peerDependencies", "optionalDependencies"):
         for name, spec in (data.get(key, {}) or {}).items():
             m.dev_dependencies[name] = str(spec)
+    if isinstance(data, dict):
+        m.implied = _implied(data, root, project_root or root, set(m.dependencies) | set(m.dev_dependencies))
     return m if m.dependencies or m.dev_dependencies else None
 
 
@@ -194,7 +256,7 @@ def read_manifests(root: Path, dirs: Iterable[str] = ("",)) -> list[Manifest]:
         folder = root / d if d else root
         if not folder.is_dir():
             continue
-        for m in (_read_pyproject(folder), *_read_requirements(folder), _read_package_json(folder)):
+        for m in (_read_pyproject(folder), *_read_requirements(folder), _read_package_json(folder, root)):
             if m is not None:
                 m.dir, m.file = d, posixpath.join(d, m.file) if d else m.file
                 out.append(m)
@@ -216,8 +278,13 @@ def is_py_stdlib(name: str) -> bool:
     return name in sys.stdlib_module_names or name in {"__future__", "__main__"}
 
 
+def is_js_alias(spec: str) -> bool:
+    """A specifier no package provides: a Vite virtual module, a Docusaurus alias, a runtime's own module."""
+    return spec.startswith(JS_ALIAS_PREFIXES)
+
+
 def js_package_for_specifier(spec: str) -> str | None:
-    if spec.startswith((".", "/", "~", "@/", "#")):
+    if spec.startswith((".", "/", "~", "@/", "#")) or is_js_alias(spec):
         return None
     if spec.startswith("node:"):
         return None

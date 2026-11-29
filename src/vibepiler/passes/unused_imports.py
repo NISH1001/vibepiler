@@ -20,7 +20,7 @@ def is_binding(rec: dict) -> bool:
 
 def is_unused_import(m: Node, rec: dict) -> bool:
     """The one rule for an unused import, shared by this pass and the liveness metric."""
-    if rec["used"] or not is_binding(rec) or Path(m.file or "").name in REEXPORT_FILES:
+    if rec["used"] or rec.get("reexport") or not is_binding(rec) or Path(m.file or "").name in REEXPORT_FILES:
         return False
     if rec["local_name"] in set(m.attrs.get("__all__") or []):
         return False

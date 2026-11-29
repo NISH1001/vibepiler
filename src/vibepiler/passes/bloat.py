@@ -64,7 +64,7 @@ class BloatPass(Pass):
             if (m.language, m.dir) in reported:
                 continue  # pyproject.toml, requirements.txt and test_requirements.txt in one folder declare together
             reported.add((m.language, m.dir))
-            siblings = [o for o in manifests if o.language == m.language and o.dir == m.dir]
+            siblings = [o for o in manifests if o.language == m.language and (o.dir == m.dir or m.language == "javascript" and _hoists_to(o.dir, m.dir))]
             declared = {k for o in siblings for k in self._declared(o)}
             diags += self._undeclared(m, used, declared, inline, local_roots)
         return diags
@@ -95,7 +95,7 @@ class BloatPass(Pass):
     def _needs_no_import(m, name: str, key: str, used) -> bool:  # noqa: ANN001
         """A tool or plugin (pytest, eslint, ...), or a dependency imported under a top-level name we do not know."""
         if m.language == "javascript":
-            return is_js_tool_package(name)
+            return is_js_tool_package(name) or name in m.implied
         if key in PY_TOOL_PACKAGES or key.startswith(("pytest-", "types-", "sphinx-", "mkdocs-", "flake8-", "django-", "pre-commit")):
             return True
         return any(same_py_package(key, normalize_py(u)) for u in used)
@@ -238,6 +238,11 @@ def _inline_dependencies(program: Program) -> dict[str, set[str]]:
         if f.file.language == "python" and (deps := script_dependencies(f.file.source.decode("utf-8", "replace"))):
             out[f.file.rel] = deps
     return out
+
+
+def _hoists_to(ancestor: str, d: str) -> bool:
+    """A package.json above a nested one (a workspace root): its packages are hoisted, so the nested package can import them."""
+    return ancestor == "" or d.startswith(ancestor + "/")
 
 
 def _local_roots(g) -> set[str]:  # noqa: ANN001
