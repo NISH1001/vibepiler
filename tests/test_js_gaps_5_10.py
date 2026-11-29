@@ -181,3 +181,55 @@ def test_docusaurus_theme_components_are_loaded_by_path(tmp_path):
         "docs/src/components/Highlight.js": "export default function Highlight() { return 1; }\n",
     }))
     assert {"docs/src/theme/MDXComponents.js", "docs/src/components/Highlight.js::Highlight"}.isdisjoint(dead), dead
+
+
+# --- found by the 0.4.14 eval rerun ----------------------------------------------------------------------------------
+def test_a_static_method_call_uses_its_class(tmp_path):
+    dead = dead_of(compile_files(tmp_path, {
+        **APP,
+        "src/store.ts": "export class Store {\n  static get(k: string) { return k; }\n}\n",
+        "src/main.ts": "import { Store } from './store';\nconsole.log(Store.get('a'));\n",
+        "s.py": "class S:\n    @staticmethod\n    def get(k):\n        return k\n",
+        "main.py": "from s import S\nprint(S.get(1))\n",
+    }))
+    assert {"src/store.ts::Store", "s.py::S"}.isdisjoint(dead), dead
+
+
+def test_a_namespace_handed_on_or_a_kept_dynamic_import_uses_every_export(tmp_path):
+    dead = dead_of(compile_files(tmp_path, {
+        **APP,
+        "src/schema/relations.ts": "export const usersRelations = 1;\n",
+        "src/schema/index.ts": "export { usersRelations } from './relations';\nexport const users = 2;\n",
+        "src/db.ts": "import * as schema from './schema/index';\nexport const db = connect({ schema });\ndeclare function connect(x: unknown): unknown;\n",
+        "src/chunk.ts": "export const toBase64 = () => 1;\n",
+        "src/worker.ts": "export const WorkerUrl = 'x';\n",
+        "src/main.ts": (
+            "import { db } from './db';\n"
+            "let shared: unknown;\n"
+            "const load = () => { shared = import('./chunk'); return shared; };\n"
+            "const w = async () => (await import(/* webpackChunkName: 'w' */ './worker')).WorkerUrl;\n"
+            "console.log(db, load(), w());\n"
+        ),
+    }))
+    assert {"src/schema/relations.ts::usersRelations", "src/schema/index.ts::users", "src/chunk.ts::toBase64", "src/worker.ts::WorkerUrl"}.isdisjoint(dead), dead
+
+
+def test_an_empty_type_import_uses_the_package(tmp_path):
+    res = compile_files(tmp_path, {
+        "package.json": {"name": "app", "private": True, "devDependencies": {"@redux-devtools/extension": "3"}},
+        "src/main.ts": "import type {} from '@redux-devtools/extension';\nexport const x = 1;\n",
+    })
+    assert messages(res, "unused-dependency") == []
+
+
+def test_writing_a_field_of_a_component_is_not_a_use(tmp_path):
+    res = compile_files(tmp_path, {
+        **APP,
+        "src/ui.tsx": "const Item = () => 1;\nItem.displayName = 'Item';\nconst Used = () => 2;\nUsed.displayName = 'Used';\nexport { Item, Used };\n",
+        "src/config.ts": "export const config = { debug: false };\n",
+        "src/main.ts": "import { Used } from './ui';\nimport { config } from './config';\nconfig.debug = true;\nconsole.log(Used());\n",
+    })
+    dead = dead_of(res)
+    assert "src/ui.tsx::Item" in dead
+    assert "src/ui.tsx::Used" not in dead
+    assert messages(res, "unused-import") == []  # a write to an imported object uses the import

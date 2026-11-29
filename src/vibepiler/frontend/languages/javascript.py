@@ -315,6 +315,14 @@ class TypeScriptSpec(JavaScriptSpec):
         return typed, slots
 
 
+def _discarded(call: Node) -> bool:
+    """Is the value of this call thrown away (`import('./polyfill');`, `await import('./x');`)?"""
+    n = call
+    while n.parent is not None and n.parent.type in ("await_expression", "parenthesized_expression"):
+        n = n.parent
+    return n.parent is None or n.parent.type == "expression_statement"
+
+
 def _binds(node: Node, parent: Node) -> bool:
     """Is this identifier a name being bound (declared, assigned, exported) rather than read?"""
     pt = parent.type
@@ -429,10 +437,11 @@ class _Extractor(DecoratorWalk):
             return None
         fn = node.child_by_field_name("function")
         args = node.child_by_field_name("arguments")
-        if fn is None or args is None or args.named_child_count != 1:
+        real = [a for a in args.named_children if a.type != "comment"] if args is not None else []  # `import(/* webpackChunkName */ "x")`
+        if fn is None or len(real) != 1:
             return None
         if fn.type == "import" or (fn.type == "identifier" and self.text(fn) == "require"):
-            return self.string_value(args.named_children[0])
+            return self.string_value(real[0])
         return None
 
     # --- visiting -------------------------------------------------------------
@@ -630,30 +639,25 @@ class _Extractor(DecoratorWalk):
             self.visit(v, scope, class_scope)
 
     def visit_import(self, node: Node, scope: str | None) -> None:
-        source = node.child_by_field_name("source")
-        spec = self.string_value(source)
+        spec = self.string_value(node.child_by_field_name("source"))
         if spec is None:
             return
         line = self.line(node)
         clause = next((c for c in node.named_children if c.type == "import_clause"), None)
-        if clause is None:
-            self.facts.imports.append(ImportDef(module=spec, line=line, kind="side_effect", scope=scope))
-            return
-        for c in clause.named_children:
-            if c.type == "identifier":
-                self.facts.imports.append(ImportDef(module=spec, name="default", alias=self.text(c), line=line, kind="default", scope=scope))
-            elif c.type == "namespace_import":
-                ident = next((x for x in c.named_children if x.type == "identifier"), None)
-                self.facts.imports.append(ImportDef(module=spec, alias=self.text(ident) if ident else None, line=line, kind="namespace", scope=scope))
-            elif c.type == "named_imports":
-                for spec_node in c.named_children:
-                    if spec_node.type != "import_specifier":
-                        continue
-                    nm = spec_node.child_by_field_name("name")
-                    al = spec_node.child_by_field_name("alias")
-                    if nm is None:
-                        continue
-                    self.facts.imports.append(ImportDef(module=spec, name=self.text(nm), alias=self.text(al) if al else None, line=line, kind="member", scope=scope))
+        bound = [(kind, name, alias) for c in (clause.named_children if clause is not None else []) for kind, name, alias in self._bindings(c)]
+        # none: `import './polyfill'`, and `import type {} from '@redux-devtools/extension'` (loads its global types)
+        for kind, name, alias in bound or [("side_effect", None, None)]:
+            self.facts.imports.append(ImportDef(module=spec, name=name, alias=alias, line=line, kind=kind, scope=scope))
+
+    def _bindings(self, c: Node) -> list[tuple[str, str | None, str | None]]:
+        """(kind, imported name, local alias) for one part of an import clause: `D`, `* as ns`, `{ a, b as c }`."""
+        if c.type == "identifier":
+            return [("default", "default", self.text(c))]
+        if c.type == "namespace_import":
+            ident = next((x for x in c.named_children if x.type == "identifier"), None)
+            return [("namespace", None, self.text(ident) if ident else None)]
+        specs = [(s.child_by_field_name("name"), s.child_by_field_name("alias")) for s in c.named_children if s.type == "import_specifier"] if c.type == "named_imports" else []
+        return [("member", self.text(nm), self.text(al) if al else None) for nm, al in specs if nm is not None]
 
     def visit_declaration(self, node: Node, scope: str | None, class_scope: str | None, exported: bool, default: bool) -> None:
         for decl in node.named_children:
@@ -873,7 +877,9 @@ class _Extractor(DecoratorWalk):
                 return
             if left.type == "member_expression":
                 obj = left.child_by_field_name("object")
-                if obj is not None:
+                if obj is not None and obj.type == "identifier":  # `Button.displayName = ...` writes to Button
+                    self.facts.refs.append(RefSite(chain=(self.text(obj),), line=self.line(left), scope=scope, context="store"))
+                elif obj is not None:
                     self.visit(obj, scope, class_scope)
             elif left.type != "identifier":
                 self.visit(left, scope, class_scope)
@@ -944,12 +950,17 @@ class _Extractor(DecoratorWalk):
     def _required(self, node: Node, spec: str, dynamic: bool, scope: str | None) -> None:
         """`require('x')` or `import('x')` as an expression: runs x, and `(await import('x')).default` reads a member."""
         member = self._imported_member(node) if dynamic else None
-        if member is None:
-            self.facts.imports.append(ImportDef(module=spec, line=self.line(node), kind="side_effect", scope=scope))
+        line = self.line(node)
+        if member is not None:  # no name binds it; this local cannot clash with a real one
+            local = f"import({spec}).{member}"
+            self.facts.imports.append(ImportDef(module=spec, name=member, alias=local, line=line, kind="member", scope=scope))
+        elif dynamic and not _discarded(node):  # `chunk = import('./x')`: the namespace goes somewhere we do not follow
+            local = f"import({spec})"
+            self.facts.imports.append(ImportDef(module=spec, alias=local, line=line, kind="namespace", scope=scope))
+        else:
+            self.facts.imports.append(ImportDef(module=spec, line=line, kind="side_effect", scope=scope))
             return
-        local = f"import({spec}).{member}"  # no name binds it; this one cannot clash with a real one
-        self.facts.imports.append(ImportDef(module=spec, name=member, alias=local, line=self.line(node), kind="member", scope=scope))
-        self.facts.refs.append(RefSite(chain=(local,), line=self.line(node), scope=scope))
+        self.facts.refs.append(RefSite(chain=(local,), line=line, scope=scope))
 
     def _imported_member(self, call: Node) -> str | None:
         """`(await import('./x')).default`: the member of the dynamically imported module that is read on the spot."""
@@ -1042,9 +1053,11 @@ class _Extractor(DecoratorWalk):
 
     def _drop_publishing_refs(self) -> None:
         """`export { X }` / `export default X` of a name defined here publishes X; it does not use it. (Of an imported
-        name it passes the import on, so that reference stays; `module.exports = X` makes the module X, so it stays.)"""
-        local = {d.name for d in self.facts.defs if d.parent_qualname is None} - {self.module_value}
-        self.facts.refs[:] = [r for r in self.facts.refs if not (r.context == "export" and r.chain[0] in local)]
+        name it passes the import on, so that reference stays; `module.exports = X` makes the module X, so it stays.)
+        Nor does `X.displayName = ...`: writing a field of X reads nothing from it (a write to an import still uses it)."""
+        local = {d.name for d in self.facts.defs if d.parent_qualname is None}
+        published = local - {self.module_value}
+        self.facts.refs[:] = [r for r in self.facts.refs if not (r.context == "export" and r.chain[0] in published or r.context == "store" and r.chain[0] in local)]
 
     def _merge_declarations(self) -> None:
         """TypeScript declaration merging: `interface Player` and `class Player` (or a function or namespace) are one

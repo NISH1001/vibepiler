@@ -734,12 +734,25 @@ class _Builder:
             self.used_member_names[res.rest[-1]] += 1
         if res.node_id == src or self._is_own_class(mid, ref.scope, ref.chain, res.node_id):
             return
+        if res.exact and self.facts[mid].language != "python":
+            self._namespace_escapes(src, res.node_id, ref.line)
         e = self.graph.add_edge(Edge(src=src, dst=res.node_id, kind=EdgeKind.REFERENCES, line=ref.line))
         ctxs = e.attrs.setdefault("contexts", [])
         if ref.context not in ctxs:
             ctxs.append(ref.context)
         if is_pkg and res.rest:
             _add_member(e, ".".join(res.rest))
+
+    def _namespace_escapes(self, src: str, target: str, line: int) -> None:
+        """`import * as schema` handed on whole (`drizzle(conn, { schema })`), or a dynamic `import()` kept in a variable:
+        whatever receives the namespace may read any of its exports, its re-exports too. (Only a module escapes so.)"""
+        if self.graph.node(target).kind is not NodeKind.MODULE:
+            return
+        exported = [sid for q, sid in self.symbols.get(target, {}).items() if "." not in q and self.graph.node(sid).attrs.get("exported")]
+        for sid in exported + (self._reexported(target, set()) if target in self.facts else []):
+            e = self.graph.add_edge(Edge(src=src, dst=sid, kind=EdgeKind.REFERENCES, line=line))
+            if "namespace" not in (ctxs := e.attrs.setdefault("contexts", [])):
+                ctxs.append("namespace")
 
     def _reference_via(self, mid: str, scope: str | None, src: str, res: Resolution, line: int) -> None:
         """`Sub.as_view()` resolves to `View.as_view`, but it names Sub: that is a use of Sub (unless Sub is the caller's own class)."""
@@ -900,7 +913,10 @@ class _Builder:
         """A member the class defines, else one an ancestor defines (`via` remembers it was looked up on `cls`)."""
         for child in self.graph.children(cls):
             if child.name == rest[0]:
-                return self._resolve_member(child.id, rest[1:], depth + 1)
+                res = self._resolve_member(child.id, rest[1:], depth + 1)
+                if res is not None and res.via is None:
+                    res.via = cls  # `Store.get()` names Store: calling a static method uses the class it is on
+                return res
         for e in self.graph.out_edges(cls, EdgeKind.INHERITS):
             if self.graph.node(e.dst).kind is NodeKind.CLASS and (res := self._resolve_member(e.dst, rest, depth + 1)) is not None and res.exact:
                 return Resolution(res.node_id, via=cls)
