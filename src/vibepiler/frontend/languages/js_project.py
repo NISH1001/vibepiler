@@ -265,5 +265,7 @@ def project_entries(root: Path) -> list[tuple[str, list[str], bool]]:
             out += [("package_entry", cands, False) for cands in pkg.entries]
             out += [("package_entry", folders, True) for folders in pkg.subpaths]
         out += [("package_script", cands, False) for cands in pkg.runs]
+        if any((root / pkg.dir / f"docusaurus.config.{ext}").is_file() for ext in ("js", "ts", "mjs", "cjs")):
+            out.append(("package_entry", [posixpath.join(pkg.dir, "src/theme")], True))  # Docusaurus loads swizzled theme components by path
     out += [("ci_script", [posixpath.splitext(f)[0]], False) for f in workflow_files(root)]
     return out

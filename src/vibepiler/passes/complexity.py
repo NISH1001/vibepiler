@@ -17,18 +17,22 @@ from vibepiler.passes.diagnostic import Diagnostic, Severity
 
 
 def cyclomatic(body: TSNode, spec: LanguageSpec, sf: SourceFile, units: frozenset[tuple[int, int]]) -> int:
-    """McCabe's number, 1 + decision points, counted as radon counts them. A nested function that is a unit of its own
-    counts on its own; an inline callback counts here."""
-    cc, stack = 1, list(body.children)
+    """McCabe's number, 1 + decision points, counted as radon and ESLint count them: per function, a closure's branches
+    are not its parent's (radon #68). A nested function that is a unit of its own is scored on its own; an inline
+    callback or returned closure has no name to carry a score, so the function that holds it reports the worse of its
+    own number and the closure's (`(fn) => (set, get) => {...}` is as complex as the middleware it returns)."""
+    cc, worst, stack = 1, 0, list(body.children)
     while stack:
         n = stack.pop()
-        if n.type in spec.function_types and (n.start_byte, n.end_byte) in units:
+        if n.type in spec.function_types:
+            if (n.start_byte, n.end_byte) not in units:
+                worst = max(worst, cyclomatic(n, spec, sf, units))
             continue
         if spec.is_branch(n, sf) or n.type in spec.opaque_branch_types:
             cc += 1
         if n.type not in spec.opaque_branch_types:
             stack.extend(n.children)
-    return cc
+    return max(cc, worst)
 
 
 class ComplexityPass(Pass):

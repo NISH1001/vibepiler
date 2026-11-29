@@ -31,7 +31,7 @@ from vibepiler.frontend.languages import js_project
 from vibepiler.frontend.languages.javascript_flow import JavaScriptFlow
 from vibepiler.frontend.loader import SourceFile
 from vibepiler.ir.model import NodeKind
-from vibepiler.passes.manifests import js_package_for_specifier
+from vibepiler.passes.manifests import is_js_alias, js_package_for_specifier
 
 SOURCE_EXTS = (".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".mts", ".cts")
 ENTRY_FILE_STEMS = {"index", "main", "server", "app", "cli", "worker", "entry"}
@@ -70,6 +70,8 @@ _DECL_NAME_PARENTS = {
 }
 _UNWRAP = {"non_null_expression", "parenthesized_expression", "as_expression", "satisfies_expression", "type_assertion"}
 _DECLARATION_WRAPPERS = frozenset({"export_statement", "variable_declarator", "lexical_declaration", "variable_declaration", "public_field_definition", "field_definition", "assignment_expression", "expression_statement"})
+_VALUE_PARENTS = frozenset({"variable_declarator", "required_parameter", "optional_parameter"})
+_DEFAULT_PARENTS = frozenset({"assignment_pattern", "object_assignment_pattern"})
 _TYPE_CONTEXT = {"type_annotation", "type_arguments", "generic_type", "union_type", "intersection_type", "array_type", "object_type", "type_predicate", "asserts", "lookup_type", "index_type_query", "conditional_type", "tuple_type", "readonly_type", "typeof_type", "type_query"}
 
 
@@ -166,7 +168,7 @@ class JavaScriptSpec(JavaScriptFlow, LanguageSpec):
         conventions: `@/x` and `~/x` from the project folder, baseUrl-style bare paths."""
         root = facts.file.root
         said = js_project.paths_candidates(root, posixpath.dirname(facts.rel), spec) + js_project.package_candidates(root, spec) if root.is_dir() else []
-        return said + self._anchored(spec[2:] if spec.startswith(("@/", "~/")) else spec, facts)
+        return said + self._anchored(spec[6:] if spec.startswith("@site/") else spec[2:] if spec.startswith(("@/", "~/")) else spec, facts)
 
     @staticmethod
     def _anchored(path: str, facts: FileFacts) -> list[str]:
@@ -191,7 +193,7 @@ class JavaScriptSpec(JavaScriptFlow, LanguageSpec):
 
     def package_target(self, imp: ImportDef) -> tuple[str, tuple[str, ...]] | None:
         spec = imp.module
-        if spec.startswith((".", "/", "@/", "~/", "#")):
+        if spec.startswith((".", "/", "@/", "~/", "#")) or is_js_alias(spec):
             return None
         pkg = js_package_for_specifier(spec)
         if pkg is None:
@@ -313,13 +315,32 @@ class TypeScriptSpec(JavaScriptSpec):
 
 
 def _walk_within_function(root: Node, function_types: frozenset[str]):
+    """The function's own code: an inline callback (`onClick={() => ...}`) is part of it, a named nested function is not."""
     stack = list(reversed(root.children))
     while stack:
         n = stack.pop()
-        if n.type in function_types:
+        if n.type in function_types and _is_named_function(n):
             continue
         yield n
         stack.extend(reversed(n.children))
+
+
+def _is_named_function(n: Node) -> bool:
+    """Is this function a symbol of its own (see `_Extractor`): a declaration, a class member, or the value of a
+    `const`, a class field, an `export default` or an `exports.name =`?"""
+    if n.type in ("function_declaration", "generator_function_declaration"):
+        return True
+    p = n.parent
+    while p is not None and p.type in _UNWRAP:
+        p = p.parent
+    if p is None:
+        return False
+    if n.type == "method_definition":
+        return p.type == "class_body"
+    if p.type == "assignment_expression":
+        left = p.child_by_field_name("left")
+        return left is not None and left.type == "member_expression" and left.text is not None and left.text.split(b".")[0] in (b"exports", b"module")
+    return p.type in ("variable_declarator", "public_field_definition", "field_definition", "export_statement")
 
 
 class _Extractor(DecoratorWalk):
@@ -331,6 +352,7 @@ class _Extractor(DecoratorWalk):
         self.facts = facts
         self.export_names: set[str] = set()
         self.default_name: str | None = None
+        self.module_value: str | None = None  # `module.exports = X`: the module is X, so requiring it uses X
 
     def line(self, node: Node) -> int:
         return node.start_point[0] + 1
@@ -414,6 +436,7 @@ class _Extractor(DecoratorWalk):
 
     def on_type_alias(self, node: Node, scope: str | None, class_scope: str | None, exported: bool, _default: bool, _decorators: list[Node]) -> None:
         self.visit_type_decl(node, scope, exported, NodeKind.VARIABLE, {"type_alias": True})
+        self._visit_type_parameters(node, scope)
         if (value := node.child_by_field_name("value")) is not None:
             self.visit(value, scope, class_scope)
 
@@ -440,8 +463,42 @@ class _Extractor(DecoratorWalk):
         if (value := node.child_by_field_name("value")) is not None:
             self.visit(value, scope, class_scope)  # the key is a name, not a reference
 
+    def on_ambient_module(self, node: Node, scope: str | None, class_scope: str | None, _exported: bool, _default: bool, _decorators: list[Node]) -> None:
+        """`declare module './vanilla' { interface StoreMutators<S> {...} }` adds members to vanilla's StoreMutators;
+        `declare global { interface Window {...} }` to a global. Neither declares a name of this file: each one is a
+        use of the name it augments (imported, for a module), and what its members name is used here."""
+        name = node.child_by_field_name("name") if node.type == "module" else None
+        if name is not None and name.type != "string":
+            for c in node.named_children:  # `declare module Foo {}`: an old-style namespace
+                self.visit(c, scope, class_scope)
+            return
+        spec = self.string_value(name)
+        body = node.child_by_field_name("body") if node.type == "module" else next((c for c in node.named_children if c.type == "statement_block"), None)
+        for c in body.named_children if body is not None else []:
+            decl = c.child_by_field_name("declaration") if c.type == "export_statement" else c
+            target = decl.child_by_field_name("name") if decl is not None and decl.type in ("interface_declaration", "class_declaration", "type_alias_declaration", "enum_declaration") else None
+            if target is None:
+                self.visit(c, scope, class_scope)
+                continue
+            augmented, line = self.text(target), self.line(c)
+            if spec:
+                self.facts.imports.append(ImportDef(module=spec, name=augmented, alias=augmented, line=line, kind="member", scope=scope, type_only=True))
+                self.facts.refs.append(RefSite(chain=(augmented,), line=line, scope=scope, context="type"))
+            for part in decl.named_children:
+                if part != target:
+                    self.visit(part, scope, None)
+
+    def on_ambient(self, node: Node, scope: str | None, class_scope: str | None, exported: bool, default: bool, decorators: list[Node]) -> None:
+        if any(c.type == "statement_block" for c in node.named_children):  # `declare global { ... }`
+            self.on_ambient_module(node, scope, class_scope, exported, default, decorators)
+            return
+        for c in node.named_children:
+            self.visit(c, scope, class_scope)
+
     # node type -> handler(self, node, scope, class_scope, exported, default, decorators)
     VISITORS = {
+        "module": on_ambient_module,
+        "ambient_declaration": on_ambient,
         "comment": lambda *_: None,
         "property_identifier": lambda *_: None,
         "jsx_closing_element": lambda *_: None,
@@ -451,7 +508,7 @@ class _Extractor(DecoratorWalk):
         "generator_function_declaration": lambda self, n, scope, cls, exp, dflt, decs: self.visit_function(n, scope, cls, exp, dflt, decs),
         "class_declaration": lambda self, n, scope, cls, exp, dflt, decs: self.visit_class(n, scope, exp, dflt, decs),
         "abstract_class_declaration": lambda self, n, scope, cls, exp, dflt, decs: self.visit_class(n, scope, exp, dflt, decs),
-        "interface_declaration": lambda self, n, scope, cls, exp, dflt, decs: self.visit_type_decl(n, scope, exp, NodeKind.CLASS, {"is_interface": True}),
+        "interface_declaration": lambda self, n, scope, cls, exp, dflt, decs: self.visit_type_decl(n, scope, exp, NodeKind.CLASS, {"is_interface": True} | ({"default_export": True} if dflt else {})),
         "enum_declaration": lambda self, n, scope, cls, exp, dflt, decs: self.visit_type_decl(n, scope, exp, NodeKind.CLASS, {"is_enum": True}),
         "type_alias_declaration": on_type_alias,
         "lexical_declaration": lambda self, n, scope, cls, exp, dflt, decs: self.visit_declaration(n, scope, cls, exp, dflt),
@@ -489,8 +546,8 @@ class _Extractor(DecoratorWalk):
             return
         pt = parent.type
         if pt in _DECL_NAME_PARENTS:
-            if pt == "variable_declarator" and parent.child_by_field_name("value") == node:
-                pass  # `const a = b` -> b is a read
+            if pt in _VALUE_PARENTS and parent.child_by_field_name("value") == node or pt in _DEFAULT_PARENTS and parent.child_by_field_name("right") == node:
+                pass  # `const a = b`, `(t = PRECISION)`, `{ t = PRECISION }`: b and PRECISION are reads
             else:
                 return
         if pt in ("assignment_expression", "augmented_assignment_expression") and parent.child_by_field_name("left") == node:
@@ -618,6 +675,8 @@ class _Extractor(DecoratorWalk):
     def declare_name(self, decl: Node, nm: str, value: Node | None, spec: str | None, scope: str | None, class_scope: str | None, exported: bool, default: bool) -> None:
         """`const f = () => ...` is a function named f; `const m = require("m")` an import; anything else a variable."""
         if value is not None and self._unwrap(value).type in ("arrow_function", "function_expression", "generator_function"):
+            if (t := decl.child_by_field_name("type")) is not None:  # `const impl: DevtoolsImpl = (...) => ...`
+                self.visit(t, f"{scope}.{nm}" if scope else nm, class_scope)
             self.visit_function(self._unwrap(value), scope, class_scope, exported, default, [], name_override=nm)
             return
         if spec is not None:
@@ -692,6 +751,7 @@ class _Extractor(DecoratorWalk):
         self._visit_function_internals(node, qualname, class_scope)
 
     def _visit_function_internals(self, node: Node, scope: str | None, class_scope: str | None) -> None:
+        self._visit_type_parameters(node, scope)
         params_node = node.child_by_field_name("parameters")
         if params_node is not None:
             for p in params_node.named_children:
@@ -706,7 +766,13 @@ class _Extractor(DecoratorWalk):
         if body is not None:
             self.visit(body, scope, class_scope)
 
+    def _visit_type_parameters(self, node: Node, scope: str | None) -> None:
+        """`<P extends A | B = C>`: the constraints and defaults name types; P itself is a declaration."""
+        if (tp := node.child_by_field_name("type_parameters")) is not None:
+            self.visit(tp, scope, None)
+
     def visit_class(self, node: Node, scope: str | None, exported: bool, default: bool, decorators: list[Node]) -> None:
+        self._visit_type_parameters(node, scope)
         name_node = node.child_by_field_name("name")
         name = self.text(name_node) if name_node is not None else ("default" if default else None)
         body = node.child_by_field_name("body")
@@ -791,13 +857,11 @@ class _Extractor(DecoratorWalk):
         self.facts.defs.append(
             SymbolDef(kind=kind, name=name, qualname=qualname, start_line=self.line(node), end_line=node.end_point[0] + 1, node=node, parent_qualname=scope, exported=exported if scope is None else False, attrs=dict(attrs))
         )
-        body = node.child_by_field_name("body")
-        if body is not None and kind is NodeKind.CLASS and attrs.get("is_interface"):
-            # types referenced by the interface's members
-            for sig in body.named_children:
-                for c in sig.named_children:
-                    if c.type in ("type_annotation", "formal_parameters"):
-                        self.visit(c, qualname, None)
+        if attrs.get("is_interface"):  # its type parameters, what it extends, the types its members name
+            self._visit_type_parameters(node, qualname)
+            for c in node.named_children:
+                if c.type in ("extends_type_clause", "interface_body", "object_type"):
+                    self.visit(c, qualname, None)
 
     def visit_assignment(self, node: Node, scope: str | None, class_scope: str | None) -> None:
         left = node.child_by_field_name("left")
@@ -823,6 +887,8 @@ class _Extractor(DecoratorWalk):
         r = self._unwrap(right)
         if r.type == "identifier":
             self._mark_export(self.text(r), self.line(node), scope)
+            if not named:
+                self.module_value = self.text(r)
         elif r.type == "object" and not named:
             for c in r.named_children:
                 self._export_property(c, scope, class_scope)
@@ -852,7 +918,13 @@ class _Extractor(DecoratorWalk):
             return
         spec = self.require_spec(node)
         if spec is not None:
-            self.facts.imports.append(ImportDef(module=spec, line=self.line(node), kind="side_effect", scope=scope))
+            member = self._imported_member(node) if fn.type == "import" else None
+            if member is None:
+                self.facts.imports.append(ImportDef(module=spec, line=self.line(node), kind="side_effect", scope=scope))
+                return
+            local = f"import({spec}).{member}"  # no name binds it; this one cannot clash with a real one
+            self.facts.imports.append(ImportDef(module=spec, name=member, alias=local, line=self.line(node), kind="member", scope=scope))
+            self.facts.refs.append(RefSite(chain=(local,), line=self.line(node), scope=scope))
             return
         chain = self.loose_chain_of(fn)
         if chain is not None:
@@ -875,6 +947,17 @@ class _Extractor(DecoratorWalk):
             self.visit(type_args, scope, class_scope)
         if args is not None:
             self.visit(args, scope, class_scope)
+
+    def _imported_member(self, call: Node) -> str | None:
+        """`(await import('./x')).default`: the member of the dynamically imported module that is read on the spot."""
+        n = call
+        while n.parent is not None and n.parent.type in ("await_expression", "parenthesized_expression"):
+            n = n.parent
+        p = n.parent
+        if p is None or p.type != "member_expression" or p.child_by_field_name("object") != n:
+            return None
+        prop = p.child_by_field_name("property")
+        return self.text(prop) if prop is not None else None
 
     def visit_new(self, node: Node, scope: str | None, class_scope: str | None) -> None:
         ctor = node.child_by_field_name("constructor")
@@ -938,6 +1021,11 @@ class _Extractor(DecoratorWalk):
             self.facts.entry_hints.append(EntryHint("hook", d.qualname, line, "framework export"))
 
     def finish(self) -> None:
+        self._merge_declarations()
+        # `export { X }` / `export default X` of a name defined here publishes X; it does not use it. (Of an imported
+        # name it passes the import on, so that reference stays.)
+        local = {d.name for d in self.facts.defs if d.parent_qualname is None} - {self.module_value}
+        self.facts.refs[:] = [r for r in self.facts.refs if not (r.context == "export" and r.chain[0] in local)]
         if ".config." in Path(self.facts.rel).name:
             # `setupFiles: ['./setupTests.ts']`: a tool config names files the tool loads; they are used, by path
             for m in _CONFIG_PATH.finditer(self.sf.text(self.sf.tree.root_node)):
@@ -950,6 +1038,22 @@ class _Extractor(DecoratorWalk):
             if self.default_name is not None and d.name == self.default_name:
                 d.exported = True
                 d.attrs["default_export"] = True
+
+
+    def _merge_declarations(self) -> None:
+        """TypeScript declaration merging: `interface Player` and `class Player` (or a function or namespace) are one
+        name. The value declaration carries the code, so it stands for the name; the interface's flags carry over."""
+        values = {d.qualname: d for d in self.facts.defs if not d.attrs.get("is_interface") and not d.attrs.get("type_alias")}
+        kept = []
+        for d in self.facts.defs:
+            v = values.get(d.qualname)
+            if v is not None and v is not d and d.attrs.get("is_interface"):
+                v.exported = v.exported or d.exported
+                if d.attrs.get("default_export"):
+                    v.attrs["default_export"] = True
+                continue
+            kept.append(d)
+        self.facts.defs[:] = kept
 
 
 _CONFIG_PATH = re.compile(r"""["'](\.\.?/[\w@./-]+?)(?:\.(?:[cm]?[jt]sx?))?["']""")

@@ -295,7 +295,7 @@ class _Builder:
                     self._link_named_symbol(mid, imp)
                     if target is None:
                         continue  # a dotted string that names none of our modules is just text
-                records.append({"local_name": imp.local_name, "module": imp.module, "name": imp.name, "alias": imp.alias, "line": imp.line, "kind": imp.kind, "scope": imp.scope, "resolved": target, "used": False})
+                records.append({"local_name": imp.local_name, "module": imp.module, "name": imp.name, "alias": imp.alias, "line": imp.line, "kind": imp.kind, "scope": imp.scope, "resolved": target, "used": False, "reexport": imp.reexport})
                 if target is not None:
                     self._link_import(mid, spec, imp, target)
                 if binding is not None:
