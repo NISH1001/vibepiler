@@ -1,6 +1,7 @@
 """Verbose mode: what the slow passes are doing while they run, with memory, through loguru (`vibepiler` silent until enabled)."""
 
 import os
+import re
 import subprocess
 import sys
 
@@ -400,4 +401,4 @@ def test_languages_and_model_reach_the_compiler_from_python_and_the_cli(tmp_path
     assert res.exit_code == 0, res.output
     assert "model minishlab/potion-code-16M-v2" in res.output
     for cmd in ("size", "similar"):
-        assert "--model" in CliRunner().invoke(app, [cmd, "--help"]).output
+        assert "--model" in re.sub(r"\x1b\[[0-9;]*m", "", CliRunner().invoke(app, [cmd, "--help"]).output)  # CI runners get colour
