@@ -137,7 +137,10 @@ def precision():
             continue
         c = Counter(lbl for _, lbl, _ in items)
         n = len(items)
-        rows.append([k, R["samples"][k]["pool"], n, c["TP"], c["FP"], c["unclear"], f"{c['TP'] / n:.0%}"])
+        base, _, version = k.rpartition("_")
+        current = version[:1].isdigit() and base in R["samples"]  # `<pool>_<version>`: labels of this run's sample
+        pool = R["samples"][base]["pool"] if current else "0.4.5 run"  # unversioned: the first evaluation's sample
+        rows.append([k, pool, n, c["TP"], c["FP"], c["unclear"], f"{c['TP'] / n:.0%}" if n else "none left"])
     return t(rows, ["sample", "pool", "verified", "TP", "FP", "unclear", "precision"])
 
 

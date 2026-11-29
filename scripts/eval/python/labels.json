@@ -652,5 +652,407 @@
    "unclear",
    "formatter input data, never meant to run"
   ]
+ ],
+ "dead_vibepiler_only_0.4.14": [
+  [
+   "flask",
+   "docs/conf.py",
+   "github_link",
+   "FP",
+   "Sphinx role registered in setup(): app.add_role('gh', github_link) at docs/conf.py:97"
+  ],
+  [
+   "gpython",
+   "src/gpython/keymap.py",
+   "keys",
+   "TP",
+   "def keys at src/gpython/keymap.py:230 has no callers; gpython is an app, not a library"
+  ],
+  [
+   "rich",
+   "benchmarks/benchmarks.py",
+   "_print_table",
+   "FP",
+   "asv runs time_* methods in benchmarks/ by convention; they call it (bug T)"
+  ],
+  [
+   "black",
+   "scripts/release_tests.py",
+   "today",
+   "FP",
+   "FakeDateTime is patched in as release.datetime (release_tests.py:41); release.py:167 calls datetime.today()"
+  ],
+  [
+   "django",
+   "django/contrib/gis/geos/geometry.py",
+   "simplify",
+   "FP",
+   "public, documented GEOSGeometry method (geometry.py:600)"
+  ],
+  [
+   "flask",
+   "src/flask/app.py",
+   "_make_timedelta",
+   "TP",
+   "a copy of sansio/app.py's helper; the one in app.py has no use"
+  ],
+  [
+   "gpython",
+   "src/gpython/kernel_side.py",
+   "pre_run",
+   "FP",
+   "IPython hook: shell.events.register('pre_run_cell', pre_run) at kernel_side.py:1679"
+  ],
+  [
+   "rich",
+   "rich/jupyter.py",
+   "print",
+   "FP",
+   "public library function rich.jupyter.print, advertised in CHANGELOG.md:1951"
+  ],
+  [
+   "black",
+   "src/blib2to3/pgen2/tokenize.py",
+   "_get_normal_name",
+   "FP",
+   "called in the same file at tokenize.py:398"
+  ],
+  [
+   "django",
+   "scripts/manage_translations.py",
+   "_check_diff",
+   "FP",
+   "called by the script at manage_translations.py:107 and :109"
+  ],
+  [
+   "flask",
+   "tests/test_basic.py",
+   "foo",
+   "FP",
+   "registered with @flask.after_this_request inside a route (test_basic.py:737)"
+  ],
+  [
+   "gpython",
+   "src/gpython/kernel_side.py",
+   "install",
+   "FP",
+   "kernel_side.py is read by path and run in the IPython kernel, which calls _gp_install (dynamic, by path)"
+  ],
+  [
+   "rich",
+   "benchmarks/benchmarks.py",
+   "_print_with_width",
+   "FP",
+   "called at benchmarks.py:85, :88, :91"
+  ],
+  [
+   "black",
+   "docs/conf.py",
+   "handle_include_read",
+   "FP",
+   "Sphinx event handler: app.connect('include-read', handle_include_read) at docs/conf.py:53"
+  ],
+  [
+   "django",
+   "django/utils/dateformat.py",
+   "o",
+   "FP",
+   "format-character methods are called through getattr(self, piece)() at dateformat.py:49"
+  ]
+ ],
+ "dead_vulture_only_0.4.14": [
+  [
+   "requests",
+   "src/requests/cookies.py",
+   "add_header",
+   "TP",
+   "MockRequest.add_header raises NotImplementedError; http.cookiejar never calls it, nothing else does"
+  ],
+  [
+   "flask",
+   "tests/test_appctx.py",
+   "teardown_req",
+   "FP",
+   "registered with @app.teardown_request (test_appctx.py:170)"
+  ],
+  [
+   "httpx",
+   "tests/conftest.py",
+   "clean_environ",
+   "FP",
+   "@pytest.fixture(autouse=True)"
+  ],
+  [
+   "vibepiler",
+   "tests/fixtures/pyproj/src/app/utils.py",
+   "dup_a",
+   "TP",
+   "deliberately dead code in a test fixture project; vibepiler skips tests/fixtures/** by its own repo config"
+  ],
+  [
+   "gpython",
+   "src/gpython/pane.py",
+   "run_last",
+   "FP",
+   "dispatched by name: runnumber.py:112 _in_worker(\"run_last\")"
+  ],
+  [
+   "rich",
+   "tests/conftest.py",
+   "reset_color_envvars",
+   "FP",
+   "@pytest.fixture(autouse=True)"
+  ],
+  [
+   "black",
+   "tests/data/cases/line_ranges_outside_source.py",
+   "foo1",
+   "unclear",
+   "formatter test-data source text that never runs"
+  ],
+  [
+   "django",
+   "tests/gis_tests/geos_tests/test_geos_mutation.py",
+   "api_get_distance",
+   "FP",
+   "collected by name prefix `api_get_` at test_geos_mutation.py:76"
+  ],
+  [
+   "requests",
+   "src/requests/models.py",
+   "is_permanent_redirect",
+   "FP",
+   "public property of the public Response class (models.py:777)"
+  ],
+  [
+   "flask",
+   "tests/test_blueprints.py",
+   "blue_func_test",
+   "FP",
+   "registered as a route with @blue.route('/function') (test_blueprints.py:70)"
+  ],
+  [
+   "httpx",
+   "tests/conftest.py",
+   "restart",
+   "TP",
+   "TestServer.restart has no caller (marked pragma: no cover)"
+  ],
+  [
+   "vibepiler",
+   "tests/test_progress.py",
+   "fake_embedder",
+   "FP",
+   "@pytest.fixture(autouse=True)"
+  ],
+  [
+   "gpython",
+   "src/gpython/app.py",
+   "_run_by_number",
+   "FP",
+   "Textual message handler registered with @on(VimTextArea.RunByNumber)"
+  ],
+  [
+   "rich",
+   "tests/test_traceback.py",
+   "get_exception",
+   "TP",
+   "defined in a test module, never called"
+  ],
+  [
+   "black",
+   "tests/data/cases/preview_multiline_strings.py",
+   "dastardly_default_value",
+   "unclear",
+   "formatter test-data source text that never runs"
+  ]
+ ],
+ "deps_unused_vp_only_0.4.14": [
+  [
+   "httpx",
+   "mkautodoc",
+   "FP",
+   "mkdocs extension, used from mkdocs.yml (markdown_extensions) not imported"
+  ],
+  [
+   "rich",
+   "asv",
+   "unclear",
+   "dev dependency used as a CLI (airspeed velocity benchmarks), never imported by design"
+  ],
+  [
+   "httpx",
+   "trio_typing",
+   "FP",
+   "type-stub package for mypy, never imported by design"
+  ]
+ ],
+ "deps_unused_deptry_only_0.4.14": [
+  [
+   "flask",
+   "python_dotenv",
+   "FP",
+   "imported as `dotenv` (src/flask/cli.py); deptry cannot map without an installed env"
+  ],
+  [
+   "httpx",
+   "anyio",
+   "TP",
+   "declared as a runtime dependency but only tests/client/test_auth.py imports it"
+  ],
+  [
+   "vibepiler",
+   "umap_learn",
+   "FP",
+   "imported as `umap`"
+  ],
+  [
+   "gpython",
+   "ipykernel",
+   "FP",
+   "runtime kernel started in a subprocess, needed though never imported"
+  ],
+  [
+   "rich",
+   "markdown_it_py",
+   "FP",
+   "imported as markdown_it at rich/markdown.py:6"
+  ],
+  [
+   "black",
+   "ipython",
+   "FP",
+   "imported as `IPython` in handle_ipynb_magics.py"
+  ],
+  [
+   "gpython",
+   "pillow",
+   "FP",
+   "imported as `PIL`"
+  ]
+ ],
+ "deps_undecl_vp_only_0.4.14": [
+  [
+   "flask",
+   "config_package_app",
+   "FP",
+   "package the test writes to a tmp dir at runtime, not a third-party dependency"
+  ],
+  [
+   "httpx",
+   "_typeshed",
+   "FP",
+   "typing-only stub module, imported under TYPE_CHECKING (httpx/_transports/wsgi.py:13)"
+  ],
+  [
+   "gpython",
+   "pandas",
+   "FP",
+   "only import is pytest.importorskip('pandas') (tests/test_debugger.py:124)"
+  ],
+  [
+   "rich",
+   "setuptools",
+   "TP",
+   "setup.py imports setuptools, which no manifest declares"
+  ],
+  [
+   "black",
+   "com",
+   "FP",
+   "`import com...` in formatter test-input data (tests/data/cases)"
+  ],
+  [
+   "flask",
+   "greenlet",
+   "unclear",
+   "optional test import guarded by try/except ImportError, test skipped without it"
+  ],
+  [
+   "gpython",
+   "numpy",
+   "unclear",
+   "optional test import via pytest.importorskip('numpy')"
+  ],
+  [
+   "black",
+   "slow",
+   "FP",
+   "only in formatter test data that never runs (tests/data/cases/comments.py:21)"
+  ],
+  [
+   "flask",
+   "typing_extensions",
+   "unclear",
+   "imported only under TYPE_CHECKING, never at runtime"
+  ],
+  [
+   "black",
+   "match",
+   "FP",
+   "only in formatter test data that never runs (tests/data/cases/pattern_matching_extras.py:2)"
+  ]
+ ],
+ "deps_undecl_deptry_only_0.4.14": [
+  [
+   "flask",
+   "task_app",
+   "FP",
+   "local example package (examples/celery/src/task_app)"
+  ],
+  [
+   "httpx",
+   "trio",
+   "FP",
+   "declared at requirements.txt:26"
+  ],
+  [
+   "vibepiler",
+   "umap",
+   "FP",
+   "declared as umap-learn"
+  ],
+  [
+   "gpython",
+   "bench",
+   "FP",
+   "local module scripts/bench.py"
+  ],
+  [
+   "rich",
+   "markdown_it",
+   "FP",
+   "declared as markdown-it-py at pyproject.toml:34"
+  ],
+  [
+   "black",
+   "sphinx",
+   "FP",
+   "declared in docs/requirements.txt"
+  ],
+  [
+   "flask",
+   "js_example",
+   "FP",
+   "local example package"
+  ],
+  [
+   "vibepiler",
+   "matplotlib",
+   "FP",
+   "declared in the script's own PEP 723 block"
+  ],
+  [
+   "gpython",
+   "pil",
+   "FP",
+   "declared as pillow"
+  ],
+  [
+   "rich",
+   "sphinx_rtd_theme",
+   "FP",
+   "declared in docs/requirements.txt, the manifest for docs/"
+  ]
  ]
 }

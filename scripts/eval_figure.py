@@ -23,6 +23,7 @@ EVAL = ROOT / "docs" / "eval"
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1, 2, 3 of the reference palette
 INK, INK2, GRID = "#0b0b0b", "#52514e", "#dcdbd5"
 VERDICTS = ("TP", "FP", "unclear")
+LABELLED = "0.4.14"  # the version whose disagreement samples the precision panel shows (label pools `<pool>_<version>`)
 
 
 def python_speed() -> list[tuple[str, int, float, float, float]]:
@@ -53,7 +54,7 @@ def verdict(row: list) -> str:
 
 
 def precision(language: str, pool: str) -> tuple[int, int]:
-    rows = json.loads((EVAL / language / "results.json").read_text())["labels"][pool]
+    rows = json.loads((EVAL / language / "results.json").read_text())["labels"][f"{pool}_{LABELLED}"]
     labels = [verdict(r) for r in rows]
     return labels.count("TP"), len(labels)
 
@@ -90,8 +91,9 @@ def precision_panel(ax) -> None:
         for k, (pool, colour, hatch, who) in enumerate([(ours, BLUE, "", "vibepiler"), (theirs, ORANGE, "///", tool)]):
             tp, n = precision(*pool)
             y = i + (k - 0.5) * height
-            ax.barh(y, tp / n, height=height - 0.04, color=colour, hatch=hatch, edgecolor="white", linewidth=0, zorder=3)
-            ax.annotate(f"{who} only: {tp}/{n}", (tp / n, y), xytext=(4, 0), textcoords="offset points", va="center", fontsize=7, color=INK)
+            share = tp / n if n else 0.0  # no disagreement left on that side: nothing to check
+            ax.barh(y, share, height=height - 0.04, color=colour, hatch=hatch, edgecolor="white", linewidth=0, zorder=3)
+            ax.annotate(f"{who} only: {tp}/{n}" if n else f"{who} only: none left", (share, y), xytext=(4, 0), textcoords="offset points", va="center", fontsize=7, color=INK)
     ax.set_yticks(range(len(pools)))
     ax.set_yticklabels([p[0] for p in pools], fontsize=8)
     ax.invert_yaxis()
@@ -99,7 +101,7 @@ def precision_panel(ax) -> None:
     ax.set_xticks([0, 0.5, 1])
     ax.set_xticklabels(["0%", "50%", "100%"])
     ax.set_xlabel("findings confirmed by reading the code")
-    ax.set_title("Where the tools disagree: who is right")
+    ax.set_title(f"Where the tools disagree: who is right (v{LABELLED})")
     ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
 
 
