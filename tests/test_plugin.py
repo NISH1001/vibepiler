@@ -56,7 +56,7 @@ def test_every_file_a_skill_points_to_exists(skill):
 def _cli_flags() -> set[str]:
     flags = set()
     for cmd in ("compile", "size", "similar", "graph", "paths"):
-        out = CliRunner().invoke(app, [cmd, "--help"], terminal_width=200).output
+        out = re.sub(r"\x1b\[[0-9;]*m", "", CliRunner().invoke(app, [cmd, "--help"], terminal_width=200).output)  # CI runners get colour
         flags |= set(re.findall(r"(?<![\w-])(--[a-z][a-z-]+|-[A-Za-z])\b", out))
     return flags
 
