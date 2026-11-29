@@ -5,6 +5,34 @@ Reproduce with `sh scripts/eval/python/run_all.sh` from the repo root. Raw numbe
 
 **What was skipped and why:** creosote needs each project's virtualenv installed to map imports to distributions, and the corpus code is never installed here. pydeps is replaced by `ruff analyze graph` plus Tarjan SCC (`scripts/eval/python/analyze.py`), with and without TYPE_CHECKING imports. deptry failed on requests and django (no `[project]`/requirements manifest it accepts). deadcode produced no findings on black because parse errors in `tests/data` abort it.
 
+## Rerun at 0.4.14 (2026-11-28)
+
+The same pinned corpus, tool versions and harness, rerun on vibepiler 0.4.14 (after the O–V fixes of 0.4.10, the JS/TS rounds, and one Python linker fix this rerun prompted). `results.json` now holds this run and feeds the figure; the first run is kept as [`results-0.4.5.json`](results-0.4.5.json), the 0.4.8 rerun as [`results-0.4.8.json`](results-0.4.8.json). Labels: the `*_0.4.14` keys in `scripts/eval/python/labels.json` (a fresh fixed-seed sample; items already labelled at an earlier version kept their label, the rest were read at the pinned commits). The sections after the two rerun notes are still the 0.4.5 report.
+
+| | 0.4.8 | 0.4.14 |
+|---|---|---|
+| dead definitions: both / vibepiler-only / vulture-only (corpus) | 392 / 458 / 1,247 | 275 / 237 / 1,364 |
+| unused imports ruff F401 does not report / only ruff reports | 102 / 26 | 102 / 26 |
+| undeclared / unused dependencies | 94 / 32 | 94 / 30 |
+| -O2 wall, requests … black / django | 0.67–2.8 s / 36.4 s | 0.68–2.8 s / 36.8 s (2.7 GB) |
+| vulture alone, requests … black / django | | 0.14–1.0 s / 5.1 s |
+
+**Hand verification of the fresh sample:**
+
+| pool | n | TP | FP | unclear |
+|---|---|---|---|---|
+| dead defs, vibepiler-only | 15 | 2 | 13 | 0 |
+| dead defs, vulture-only | 15 | 4 | 9 | 2 |
+| unused deps, vibepiler-only / deptry-only | 3 / 7 | 0 / 1 | 2 / 6 | 1 / 0 |
+| undeclared deps, vibepiler-only / deptry-only | 10 / 10 | 1 / 0 | 6 / 10 | 3 / 0 |
+
+**Verdict: the vibepiler-only dead-code pool halved again (458 → 237), but what is left is still mostly wrong, and vulture is still ahead where the two disagree.** The rerun found one linker bug, fixed in this release, test-first: a call to a static or class method through its class (`Store.get()`, `S.get(1)`) linked to the method but not to the class, so a class used only that way read as dead; it was the same in JavaScript. The agreement count fell (392 → 275) because vibepiler now reports fewer definitions overall; the 117 it stopped sharing with vulture were not sampled here. The 13 false positives are new gaps, for the next Python round:
+
+- **W. Sphinx `conf.py`.** `setup(app)` is called by Sphinx, so what it registers (`app.add_role("gh", github_link)`, `app.connect("include-read", handle_include_read)`) is live (flask, black).
+- **X. Public API of a library outside `__init__` re-exports.** `GEOSGeometryBase.simplify` (django), `rich.jupyter.print` (documented as `from rich.jupyter import print`).
+- **Y. `getattr(self, name)()` with a computed name.** django's `DateFormat` calls every format-character method through `getattr(self, piece)()` (`o`, …); the prefix rule of 0.4.7 needs a literal prefix.
+- **Z. Callbacks handed to a registry at runtime.** IPython `shell.events.register("pre_run_cell", pre_run)` (gpython), a function decorated with `@flask.after_this_request` inside a view (flask), a test double patched in as `release.datetime` (black `FakeDateTime.today`), and two functions called only from functions vibepiler also reports dead (`_get_normal_name` from `detect_encoding.find_cookie`, `_check_diff` from `update_catalogs`; why those callers read as dead is not yet traced).
+
 ## Rerun at 0.4.8 (2026-11-09)
 
 The same pinned corpus, tool versions and harness, rerun on vibepiler 0.4.8 (the A–N fixes, the dynamic-entry rules, escape analysis and the typed linker). Raw numbers: [`results-0.4.8.json`](results-0.4.8.json). Labels: the `*_0.4.8` keys in `scripts/eval/python/labels.json`. The sections after this one are still the 0.4.5 report.

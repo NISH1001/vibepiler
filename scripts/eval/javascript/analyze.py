@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import CORPUS, DOCS, EVAL, OUT, RAW, REPOS, git_sha, load_json, loc, manifests  # noqa: E402
+from common import CORPUS, DOCS, EVAL, HERE, OUT, RAW, REPOS, git_sha, load_json, loc, manifests  # noqa: E402
 
 
 def jac(a: set, b: set) -> dict:

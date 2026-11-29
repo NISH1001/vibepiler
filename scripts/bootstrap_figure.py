@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 ROUNDS = ["start", "r1\ndelete", "r2\nsplit", "r3\nsplit", "r4\nfold", "r5\nlive", "r6\nsplit", "r7\nmetrics", "r8\nfixes", "r9\nsplit", "r10\nfold", "r11\nsplit"]
 BLOAT = [0.31, 0.31, 0.28, 0.26, 0.25, 0.23, 0.23, 0.20, 0.24, 0.23, 0.22, 0.22]  # two decimals throughout, as each round was recorded
 TANGLE = [0.30, 0.31, 0.27, 0.26, 0.25, 0.23, 0.23, 0.20, 0.23, 0.23, 0.22, 0.22]
-WASTE_LINES = [71, 34, 41, 31, 18, 18, 18, 22, 38, 46, 30, 32]
+WASTE_LINES = [71, 34, 41, 31, 18, 18, 18, 22, 38, 46, 30, 34]
 COGNITIVE_FROM = 7  # from round 7 (v0.4.0) tangle reads cognitive complexity, not cyclomatic: a new ruler, not a jump
 
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1, 2, 3 of the reference palette
@@ -88,7 +88,7 @@ def main() -> None:
              "and fixed the semantic tier's caller/callee pairs. Round 10 (after the JS/TS linker) worked waste: 20 of its 26 lines\n"
              "are a rule fix (a helper that keeps its caller under the cognitive limit is a split, not indirection), 6 are code.\n"
              "Round 11 (JS/TS gaps 5–10) worked off the branch's own new code: a near-duplicate, a swallowed error, six functions\n"
-             "over the limits; 302 findings to 292, bloat 22.3% to 22.2%, removable lines 32 (two new named steps).\n"
+             "over the limits; 302 findings to 295 (main 293), bloat 22.3% to 22.2%, removable lines 34 (three named steps).\n"
              "Tangle is the share-weighted noisy OR of per-function terms; bloat = 1 − (1 − waste)(1 − tangle).\n"
              "Measured at -O3 by each round's own vibepiler, 54–64% of call sites linked.", fontsize=7, color=INK2, va="top")
 

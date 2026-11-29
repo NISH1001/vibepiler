@@ -6,8 +6,8 @@
   "os": "macOS 15.8.1",
   "node": "v25.1.0",
   "python": "Python 3.12.2",
-  "vibepiler": "vibepiler 0.4.5",
-  "vibepiler_commit": "d9ca2bbfce3bae1356bb3fa18673563d67fb8d5c",
+  "vibepiler": "vibepiler 0.4.13",
+  "vibepiler_commit": "6cf7d36ee2aa058fe8d4eab43545e7ce671dce28",
   "tools": {
    "knip": "6.44.2",
    "ts-prune": "0.10.3",
@@ -35,14 +35,14 @@
    "vibepiler_files": 50,
    "speed": {
     "vibepiler-O1": {
-     "cold": 0.5774687090015505,
+     "cold": 0.4504327499998908,
      "warm": [
-      0.5350417910085525,
-      0.5345306670060381,
-      0.5339457499794662
+      0.44512037500044244,
+      0.4385039999997389,
+      0.4410512079994078
      ],
-     "median": 0.5345306670060381,
-     "peak_rss_mb": 83.71875,
+     "median": 0.4410512079994078,
+     "peak_rss_mb": 80.328125,
      "exits": [
       0,
       0,
@@ -52,14 +52,14 @@
      "stderr_tail": []
     },
     "vibepiler-O2": {
-     "cold": 0.520938625006238,
+     "cold": 0.44983079099984025,
      "warm": [
-      0.6267435420013499,
-      0.6352391249965876,
-      0.5173901670204941
+      0.4463453329999538,
+      0.4514773749997403,
+      0.446155292000185
      ],
-     "median": 0.6267435420013499,
-     "peak_rss_mb": 84.109375,
+     "median": 0.4463453329999538,
+     "peak_rss_mb": 81.234375,
      "exits": [
       0,
       0,
@@ -69,14 +69,14 @@
      "stderr_tail": []
     },
     "knip": {
-     "cold": 0.8889471250004135,
+     "cold": 0.707119333999799,
      "warm": [
-      0.6429975829960313,
-      0.6472173749934882,
-      0.6842340840084944
+      0.4971518330003164,
+      0.4917020829998364,
+      0.49061033300040435
      ],
-     "median": 0.6472173749934882,
-     "peak_rss_mb": 176.59375,
+     "median": 0.4917020829998364,
+     "peak_rss_mb": 155.828125,
      "exits": [
       0,
       0,
@@ -86,14 +86,14 @@
      "stderr_tail": []
     },
     "ts-prune": {
-     "cold": 1.1797941669938155,
+     "cold": 0.7811099999998987,
      "warm": [
-      1.0495383749948815,
-      1.0109285840007942,
-      0.9336825409845915
+      0.7603444159994979,
+      0.7467624589999105,
+      0.7400029159998667
      ],
-     "median": 1.0109285840007942,
-     "peak_rss_mb": 451.171875,
+     "median": 0.7467624589999105,
+     "peak_rss_mb": 405.859375,
      "exits": [
       0,
       0,
@@ -103,14 +103,14 @@
      "stderr_tail": []
     },
     "ts-unused-exports": {
-     "cold": 0.28470824999385513,
+     "cold": 0.2518322920004721,
      "warm": [
-      0.30691400001524016,
-      0.31395012501161546,
-      0.35559608301264234
+      0.2507469169995602,
+      0.23911291699914727,
+      0.23793579099947237
      ],
-     "median": 0.31395012501161546,
-     "peak_rss_mb": 187.046875,
+     "median": 0.23911291699914727,
+     "peak_rss_mb": 163.578125,
      "exits": [
       1,
       1,
@@ -120,14 +120,14 @@
      "stderr_tail": []
     },
     "depcheck": {
-     "cold": 1.334978917002445,
+     "cold": 1.099398583999573,
      "warm": [
-      1.2472840000118595,
-      1.2729416670044884,
-      1.2529724999913014
+      1.046373166000194,
+      1.046124499999678,
+      1.0491354580008192
      ],
-     "median": 1.2529724999913014,
-     "peak_rss_mb": 244.421875,
+     "median": 1.046373166000194,
+     "peak_rss_mb": 238.109375,
      "exits": [
       0,
       0,
@@ -137,14 +137,14 @@
      "stderr_tail": []
     },
     "jscpd": {
-     "cold": 0.16199570801109076,
+     "cold": 0.09545529099978012,
      "warm": [
-      0.11075204200460576,
-      0.10524545900989324,
-      0.10265454201726243
+      0.0658938329997909,
+      0.07428170799994405,
+      0.07716049999999086
      ],
-     "median": 0.10524545900989324,
-     "peak_rss_mb": 42.90625,
+     "median": 0.07428170799994405,
+     "peak_rss_mb": 40.734375,
      "exits": [
       0,
       0,
@@ -154,14 +154,14 @@
      "stderr_tail": []
     },
     "madge": {
-     "cold": 0.9657052500115242,
+     "cold": 0.6013667910001459,
      "warm": [
-      0.9771475000015926,
-      1.0473859589837957,
-      0.841281083994545
+      0.5767065840000214,
+      0.5619889170002352,
+      0.5665220000000772
      ],
-     "median": 0.9771475000015926,
-     "peak_rss_mb": 362.703125,
+     "median": 0.5665220000000772,
+     "peak_rss_mb": 338.4375,
      "exits": [
       0,
       0,
@@ -171,14 +171,14 @@
      "stderr_tail": []
     },
     "eslint": {
-     "cold": 1.6284119579941034,
+     "cold": 0.9149484580002536,
      "warm": [
-      1.0692614169965964,
-      1.16933820801205,
-      1.0913322499836795
+      0.7873609999996916,
+      0.7883364580002308,
+      0.7808314999992945
      ],
-     "median": 1.0913322499836795,
-     "peak_rss_mb": 465.5625,
+     "median": 0.7873609999996916,
+     "peak_rss_mb": 468.625,
      "exits": [
       0,
       0,
@@ -191,79 +191,79 @@
    "determinism": {
     "O1": {
      "runs": 4,
-     "diagnostics": 127,
+     "diagnostics": 41,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "d3678d37c1a126fc",
-      "d3678d37c1a126fc",
-      "d3678d37c1a126fc",
-      "d3678d37c1a126fc"
+      "3fe266380e3de5d5",
+      "3fe266380e3de5d5",
+      "3fe266380e3de5d5",
+      "3fe266380e3de5d5"
      ]
     },
     "O2": {
      "runs": 4,
-     "diagnostics": 132,
+     "diagnostics": 46,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "6b3381ef21b221aa",
-      "6b3381ef21b221aa",
-      "6b3381ef21b221aa",
-      "6b3381ef21b221aa"
+      "81c7c4b5420c06e9",
+      "81c7c4b5420c06e9",
+      "81c7c4b5420c06e9",
+      "81c7c4b5420c06e9"
      ]
     }
    },
    "agreement": {
     "unused_files/knip": {
-     "vibepiler": 5,
+     "vibepiler": 0,
      "tool": 10,
      "both": 0,
-     "vibepiler_only": 5,
+     "vibepiler_only": 0,
      "tool_only": 10,
      "jaccard": 0.0
     },
     "unused_exports/knip": {
-     "vibepiler": 10,
+     "vibepiler": 0,
      "tool": 11,
-     "both": 1,
-     "vibepiler_only": 9,
-     "tool_only": 10,
-     "jaccard": 0.05
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 11,
+     "jaccard": 0.0
     },
     "unused_exports_broad/knip": {
-     "vibepiler": 14,
+     "vibepiler": 0,
      "tool": 11,
-     "both": 3,
-     "vibepiler_only": 11,
-     "tool_only": 8,
-     "jaccard": 0.136
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 11,
+     "jaccard": 0.0
     },
     "unused_exports_broad/knip (files neither flags)": {
-     "vibepiler": 8,
-     "tool": 9,
-     "both": 1,
-     "vibepiler_only": 7,
-     "tool_only": 8,
-     "jaccard": 0.062
+     "vibepiler": 0,
+     "tool": 11,
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 11,
+     "jaccard": 0.0
     },
     "unused_exports_broad/knip values only": {
-     "vibepiler": 14,
+     "vibepiler": 0,
      "tool": 3,
-     "both": 2,
-     "vibepiler_only": 12,
-     "tool_only": 1,
-     "jaccard": 0.133
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 3,
+     "jaccard": 0.0
     },
     "unused_exports_broad/ts-prune": {
-     "vibepiler": 14,
+     "vibepiler": 0,
      "tool": 25,
-     "both": 11,
-     "vibepiler_only": 3,
-     "tool_only": 14,
-     "jaccard": 0.393
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 25,
+     "jaccard": 0.0
     },
     "knip/ts-prune (tool vs tool)": {
      "vibepiler": 11,
@@ -274,12 +274,12 @@
      "jaccard": 0.161
     },
     "unused_exports_broad/ts-unused-exports": {
-     "vibepiler": 14,
+     "vibepiler": 0,
      "tool": 8,
-     "both": 2,
-     "vibepiler_only": 12,
-     "tool_only": 6,
-     "jaccard": 0.1
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 8,
+     "jaccard": 0.0
     },
     "knip/ts-unused-exports (tool vs tool)": {
      "vibepiler": 11,
@@ -290,44 +290,44 @@
      "jaccard": 0.727
     },
     "unused_deps/knip": {
-     "vibepiler": 7,
+     "vibepiler": 0,
      "tool": 1,
-     "both": 1,
-     "vibepiler_only": 6,
-     "tool_only": 0,
-     "jaccard": 0.143
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 1,
+     "jaccard": 0.0
     },
     "undeclared_deps/knip": {
-     "vibepiler": 1,
+     "vibepiler": 0,
      "tool": 6,
      "both": 0,
-     "vibepiler_only": 1,
+     "vibepiler_only": 0,
      "tool_only": 6,
      "jaccard": 0.0
     },
     "unused_deps/depcheck": {
-     "vibepiler": 7,
+     "vibepiler": 0,
      "tool": 2,
-     "both": 1,
-     "vibepiler_only": 6,
-     "tool_only": 1,
-     "jaccard": 0.125
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 2,
+     "jaccard": 0.0
     },
     "unused_deps_all_manifests/depcheck": {
-     "vibepiler": 10,
-     "tool": 6,
-     "both": 2,
-     "vibepiler_only": 8,
-     "tool_only": 4,
-     "jaccard": 0.143
-    },
-    "undeclared_deps/depcheck": {
      "vibepiler": 1,
-     "tool": 1,
+     "tool": 6,
      "both": 1,
      "vibepiler_only": 0,
-     "tool_only": 0,
-     "jaccard": 1.0
+     "tool_only": 5,
+     "jaccard": 0.167
+    },
+    "undeclared_deps/depcheck": {
+     "vibepiler": 0,
+     "tool": 1,
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 1,
+     "jaccard": 0.0
     },
     "duplicate_functions/jscpd": {
      "vibepiler": 12,
@@ -370,21 +370,21 @@
      "jaccard": null
     },
     "swallowed_exceptions/eslint no-empty": {
-     "vibepiler": 0,
+     "vibepiler": 1,
      "tool": 0,
      "both": 0,
-     "vibepiler_only": 0,
+     "vibepiler_only": 1,
      "tool_only": 0,
-     "jaccard": null
+     "jaccard": 0.0
     },
     "unused_imports/eslint no-unused-vars": {
-     "vibepiler": 5,
+     "vibepiler": 1,
      "tool": 0,
      "both": 0,
-     "vibepiler_only": 5,
+     "vibepiler_only": 1,
      "tool_only": 0,
      "jaccard": 0.0,
-     "vibepiler_only_name_occurs_elsewhere": 4
+     "vibepiler_only_name_occurs_elsewhere": 1
     }
    },
    "workspace_manifests": [
@@ -427,27 +427,27 @@
     "cyclomatic": {
      "vibepiler_functions": 162,
      "matched": 145,
-     "exact": 120,
-     "exact_pct": 82.8,
-     "within1_pct": 92.4,
-     "mean_diff": 0.54,
-     "pearson": 0.364,
+     "exact": 121,
+     "exact_pct": 83.4,
+     "within1_pct": 95.2,
+     "mean_diff": 0.23,
+     "pearson": 0.488,
      "tool_functions": 1537,
      "flags": {
-      "vibepiler": 5,
+      "vibepiler": 3,
       "tool": 4,
       "both": 2,
-      "vibepiler_only": 3,
+      "vibepiler_only": 1,
       "tool_only": 2,
-      "jaccard": 0.286
+      "jaccard": 0.4
      },
      "flags_on_matched": {
-      "vibepiler": 5,
+      "vibepiler": 3,
       "tool": 2,
       "both": 2,
-      "vibepiler_only": 3,
+      "vibepiler_only": 1,
       "tool_only": 0,
-      "jaccard": 0.4
+      "jaccard": 0.667
      }
     },
     "cognitive": {
@@ -479,41 +479,35 @@
    },
    "eslint_parse_failures": [],
    "kinds": {
-    "unused-dependency": 10,
-    "bloated-module": 6,
-    "dead-symbol": 16,
-    "unimplemented-interface": 6,
-    "high-complexity": 5,
+    "unused-dependency": 1,
+    "bloated-module": 1,
+    "dead-symbol": 4,
+    "high-complexity": 3,
     "high-cognitive-complexity": 4,
+    "swallowed-exception": 1,
     "dead-store": 6,
-    "undeclared-dependency": 1,
     "duplicate-function": 5,
     "long-function": 4,
-    "tiny-module": 3,
-    "unused-import": 5,
-    "unreachable-symbol": 34,
-    "unused-export": 10,
-    "single-use-helper": 4,
-    "unreachable-module": 5,
+    "tiny-module": 2,
+    "single-use-helper": 3,
+    "unused-import": 1,
+    "thin-wrapper": 3,
     "stub-function": 7,
     "too-many-params": 1
    },
    "kinds_O1": {
-    "unused-dependency": 10,
-    "bloated-module": 6,
-    "dead-symbol": 16,
-    "unimplemented-interface": 6,
-    "high-complexity": 5,
+    "unused-dependency": 1,
+    "bloated-module": 1,
+    "dead-symbol": 4,
+    "high-complexity": 3,
     "high-cognitive-complexity": 4,
+    "swallowed-exception": 1,
     "dead-store": 6,
-    "undeclared-dependency": 1,
     "long-function": 4,
-    "tiny-module": 3,
-    "unused-import": 5,
-    "unreachable-symbol": 34,
-    "unused-export": 10,
-    "single-use-helper": 4,
-    "unreachable-module": 5,
+    "tiny-module": 2,
+    "single-use-helper": 3,
+    "unused-import": 1,
+    "thin-wrapper": 3,
     "stub-function": 7,
     "too-many-params": 1
    }
@@ -529,14 +523,14 @@
    "vibepiler_files": 57,
    "speed": {
     "vibepiler-O1": {
-     "cold": 0.6734982499910984,
+     "cold": 0.5883044170004723,
      "warm": [
-      0.6559080830193125,
-      0.6761713750020135,
-      0.7118919169879518
+      0.5706052499999714,
+      0.5648863340002208,
+      0.5777934589996221
      ],
-     "median": 0.6761713750020135,
-     "peak_rss_mb": 90.703125,
+     "median": 0.5706052499999714,
+     "peak_rss_mb": 87.28125,
      "exits": [
       0,
       0,
@@ -546,14 +540,14 @@
      "stderr_tail": []
     },
     "vibepiler-O2": {
-     "cold": 0.8073336670058779,
+     "cold": 0.5873121249996984,
      "warm": [
-      0.7259140000096522,
-      0.6936554169806186,
-      0.7291004580038134
+      0.576877333000084,
+      0.5829288340000858,
+      0.589373083999817
      ],
-     "median": 0.7259140000096522,
-     "peak_rss_mb": 90.40625,
+     "median": 0.5829288340000858,
+     "peak_rss_mb": 90.875,
      "exits": [
       0,
       0,
@@ -563,14 +557,14 @@
      "stderr_tail": []
     },
     "knip": {
-     "cold": 0.39867445902200416,
+     "cold": 0.30125841700009914,
      "warm": [
-      0.3846460000204388,
-      0.444904707983369,
-      0.3948000420059543
+      0.28264991699961683,
+      0.29127724999943894,
+      0.29018833299960534
      ],
-     "median": 0.3948000420059543,
-     "peak_rss_mb": 136.953125,
+     "median": 0.29018833299960534,
+     "peak_rss_mb": 118.375,
      "exits": [
       0,
       0,
@@ -586,14 +580,14 @@
      "skipped": "no tsconfig.json (plain-JS repo)"
     },
     "depcheck": {
-     "cold": 0.7436900419997983,
+     "cold": 0.589658041999428,
      "warm": [
-      0.779896167019615,
-      0.7140283750195522,
-      0.6983800409943797
+      0.6142326250001133,
+      0.5829796670004725,
+      0.5901093749998836
      ],
-     "median": 0.7140283750195522,
-     "peak_rss_mb": 192.109375,
+     "median": 0.5901093749998836,
+     "peak_rss_mb": 184.5625,
      "exits": [
       0,
       0,
@@ -603,14 +597,14 @@
      "stderr_tail": []
     },
     "jscpd": {
-     "cold": 0.09892124999896623,
+     "cold": 0.08116895799958002,
      "warm": [
-      0.10040212501189671,
-      0.07015487499302253,
-      0.07555637499899603
+      0.0797035000005053,
+      0.07176458300000377,
+      0.057293041999400884
      ],
-     "median": 0.07555637499899603,
-     "peak_rss_mb": 41.03125,
+     "median": 0.07176458300000377,
+     "peak_rss_mb": 42.203125,
      "exits": [
       0,
       0,
@@ -620,14 +614,14 @@
      "stderr_tail": []
     },
     "madge": {
-     "cold": 0.42765774999861605,
+     "cold": 0.336213958999906,
      "warm": [
-      0.42495787498774007,
-      0.4234753340133466,
-      0.4131239579874091
+      0.3509218339995641,
+      0.3313468330006799,
+      0.3438929169997209
      ],
-     "median": 0.4234753340133466,
-     "peak_rss_mb": 196.921875,
+     "median": 0.3438929169997209,
+     "peak_rss_mb": 189.5,
      "exits": [
       1,
       1,
@@ -637,14 +631,14 @@
      "stderr_tail": []
     },
     "eslint": {
-     "cold": 0.7621725409990177,
+     "cold": 0.5884977919995436,
      "warm": [
-      0.8504350000002887,
-      0.7253072499879636,
-      0.8163485830009449
+      0.571363625000231,
+      0.5826229170006627,
+      0.5335004170001412
      ],
-     "median": 0.8163485830009449,
-     "peak_rss_mb": 359.171875,
+     "median": 0.571363625000231,
+     "peak_rss_mb": 361.390625,
      "exits": [
       0,
       0,
@@ -657,39 +651,39 @@
    "determinism": {
     "O1": {
      "runs": 4,
-     "diagnostics": 88,
+     "diagnostics": 80,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "401ccae8bee7ac4e",
-      "401ccae8bee7ac4e",
-      "401ccae8bee7ac4e",
-      "401ccae8bee7ac4e"
+      "1b177c31ead71f7a",
+      "1b177c31ead71f7a",
+      "1b177c31ead71f7a",
+      "1b177c31ead71f7a"
      ]
     },
     "O2": {
      "runs": 4,
-     "diagnostics": 92,
+     "diagnostics": 84,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "ff2d239e20d27a59",
-      "ff2d239e20d27a59",
-      "ff2d239e20d27a59",
-      "ff2d239e20d27a59"
+      "91ee31df80082990",
+      "91ee31df80082990",
+      "91ee31df80082990",
+      "91ee31df80082990"
      ]
     }
    },
    "agreement": {
     "unused_files/knip": {
-     "vibepiler": 1,
+     "vibepiler": 0,
      "tool": 0,
      "both": 0,
-     "vibepiler_only": 1,
+     "vibepiler_only": 0,
      "tool_only": 0,
-     "jaccard": 0.0
+     "jaccard": null
     },
     "unused_exports/knip": {
      "vibepiler": 0,
@@ -724,10 +718,10 @@
      "jaccard": null
     },
     "unused_deps/knip": {
-     "vibepiler": 3,
+     "vibepiler": 2,
      "tool": 0,
      "both": 0,
-     "vibepiler_only": 3,
+     "vibepiler_only": 2,
      "tool_only": 0,
      "jaccard": 0.0
     },
@@ -740,20 +734,20 @@
      "jaccard": null
     },
     "unused_deps/depcheck": {
-     "vibepiler": 3,
+     "vibepiler": 2,
      "tool": 3,
      "both": 2,
-     "vibepiler_only": 1,
+     "vibepiler_only": 0,
      "tool_only": 1,
-     "jaccard": 0.5
+     "jaccard": 0.667
     },
     "unused_deps_all_manifests/depcheck": {
-     "vibepiler": 3,
+     "vibepiler": 2,
      "tool": 3,
      "both": 2,
-     "vibepiler_only": 1,
+     "vibepiler_only": 0,
      "tool_only": 1,
-     "jaccard": 0.5
+     "jaccard": 0.667
     },
     "undeclared_deps/depcheck": {
      "vibepiler": 0,
@@ -867,27 +861,27 @@
     "cyclomatic": {
      "vibepiler_functions": 308,
      "matched": 301,
-     "exact": 232,
-     "exact_pct": 77.1,
-     "within1_pct": 87.0,
-     "mean_diff": -0.01,
-     "pearson": 0.918,
+     "exact": 243,
+     "exact_pct": 80.7,
+     "within1_pct": 89.4,
+     "mean_diff": -0.17,
+     "pearson": 0.938,
      "tool_functions": 1004,
      "flags": {
-      "vibepiler": 14,
+      "vibepiler": 12,
       "tool": 17,
-      "both": 12,
-      "vibepiler_only": 2,
-      "tool_only": 5,
-      "jaccard": 0.632
+      "both": 11,
+      "vibepiler_only": 1,
+      "tool_only": 6,
+      "jaccard": 0.611
      },
      "flags_on_matched": {
-      "vibepiler": 14,
+      "vibepiler": 12,
       "tool": 14,
-      "both": 12,
-      "vibepiler_only": 2,
-      "tool_only": 2,
-      "jaccard": 0.75
+      "both": 11,
+      "vibepiler_only": 1,
+      "tool_only": 3,
+      "jaccard": 0.733
      }
     },
     "cognitive": {
@@ -919,47 +913,43 @@
    },
    "eslint_parse_failures": [],
    "kinds": {
-    "high-complexity": 14,
+    "high-complexity": 12,
     "high-cognitive-complexity": 10,
     "duplicate-function": 4,
     "import-cycle": 1,
     "dead-store": 3,
     "pass-through-wrapper": 3,
     "dead-symbol": 1,
-    "unreachable-module": 1,
-    "unreachable-symbol": 1,
-    "test-only": 3,
-    "single-use-helper": 8,
     "thin-wrapper": 13,
     "bloated-module": 1,
     "long-function": 2,
     "stub-function": 13,
+    "single-use-helper": 6,
     "deep-inheritance": 2,
     "log-and-reraise": 5,
     "deep-nesting": 1,
     "class-as-function": 3,
-    "unused-dependency": 3
+    "test-only": 2,
+    "unused-dependency": 2
    },
    "kinds_O1": {
-    "high-complexity": 14,
+    "high-complexity": 12,
     "high-cognitive-complexity": 10,
     "import-cycle": 1,
     "dead-store": 3,
     "pass-through-wrapper": 3,
     "dead-symbol": 1,
-    "unreachable-module": 1,
-    "unreachable-symbol": 1,
-    "test-only": 3,
-    "single-use-helper": 8,
     "thin-wrapper": 13,
     "bloated-module": 1,
     "long-function": 2,
     "stub-function": 13,
+    "single-use-helper": 6,
     "deep-inheritance": 2,
     "log-and-reraise": 5,
     "deep-nesting": 1,
     "class-as-function": 3,
-    "unused-dependency": 3
+    "test-only": 2,
+    "unused-dependency": 2
    }
   },
   "taxonomy": {
@@ -973,14 +963,14 @@
    "vibepiler_files": 129,
    "speed": {
     "vibepiler-O1": {
-     "cold": 0.5766230830049608,
+     "cold": 0.4764372919999005,
      "warm": [
-      0.5686181250202935,
-      0.5607802500016987,
-      0.5510875839972869
+      0.45341724999980215,
+      0.4393235839997942,
+      0.45067187500080763
      ],
-     "median": 0.5607802500016987,
-     "peak_rss_mb": 82.796875,
+     "median": 0.45067187500080763,
+     "peak_rss_mb": 80.296875,
      "exits": [
       0,
       0,
@@ -990,14 +980,14 @@
      "stderr_tail": []
     },
     "vibepiler-O2": {
-     "cold": 0.561812290980015,
+     "cold": 0.4693462499999441,
      "warm": [
-      0.5794561670045368,
-      0.5456175830040593,
-      0.5455593749938998
+      0.4689881249996688,
+      0.46575237500019284,
+      0.4528680000003078
      ],
-     "median": 0.5456175830040593,
-     "peak_rss_mb": 84.796875,
+     "median": 0.46575237500019284,
+     "peak_rss_mb": 80.046875,
      "exits": [
       0,
       0,
@@ -1007,14 +997,14 @@
      "stderr_tail": []
     },
     "knip": {
-     "cold": 1.7043514580000192,
+     "cold": 1.1217148749992703,
      "warm": [
-      0.9359563330071978,
-      1.0101880419824738,
-      1.0168603750062175
+      0.7619447919996674,
+      0.7638930839993918,
+      0.7385770829996545
      ],
-     "median": 1.0101880419824738,
-     "peak_rss_mb": 259.015625,
+     "median": 0.7619447919996674,
+     "peak_rss_mb": 252.9375,
      "exits": [
       0,
       0,
@@ -1024,14 +1014,14 @@
      "stderr_tail": []
     },
     "ts-prune": {
-     "cold": 2.2500885839981493,
+     "cold": 1.5382788750002874,
      "warm": [
-      1.7105785419989843,
-      1.5916218750062399,
-      1.4371249999967404
+      1.3504227089997585,
+      1.4023725829993055,
+      1.518500000000131
      ],
-     "median": 1.5916218750062399,
-     "peak_rss_mb": 646.453125,
+     "median": 1.4023725829993055,
+     "peak_rss_mb": 618.875,
      "exits": [
       0,
       0,
@@ -1041,14 +1031,14 @@
      "stderr_tail": []
     },
     "ts-unused-exports": {
-     "cold": 0.29389224998885766,
+     "cold": 0.2746324999998251,
      "warm": [
-      0.2789385409851093,
-      0.27284391698776744,
-      0.2687359160045162
+      0.2774787499993181,
+      0.2837700420004694,
+      0.2794688750000205
      ],
-     "median": 0.27284391698776744,
-     "peak_rss_mb": 144.1875,
+     "median": 0.2794688750000205,
+     "peak_rss_mb": 152.515625,
      "exits": [
       1,
       1,
@@ -1058,14 +1048,14 @@
      "stderr_tail": []
     },
     "depcheck": {
-     "cold": 0.7989107500179671,
+     "cold": 0.6774714160001167,
      "warm": [
-      0.87496449999162,
-      1.1737725000130013,
-      1.2098800409876276
+      0.6652032500005589,
+      0.6440634580003461,
+      0.6029144590002034
      ],
-     "median": 1.1737725000130013,
-     "peak_rss_mb": 380.5,
+     "median": 0.6440634580003461,
+     "peak_rss_mb": 384.359375,
      "exits": [
       0,
       0,
@@ -1075,14 +1065,14 @@
      "stderr_tail": []
     },
     "jscpd": {
-     "cold": 0.07226916699437425,
+     "cold": 0.07582970900057262,
      "warm": [
-      0.07089304202236235,
-      0.07403916699695401,
-      0.07936204099678434
+      0.06682495899985952,
+      0.06623475000014878,
+      0.06043995900017762
      ],
-     "median": 0.07403916699695401,
-     "peak_rss_mb": 42.28125,
+     "median": 0.06623475000014878,
+     "peak_rss_mb": 40.90625,
      "exits": [
       0,
       0,
@@ -1092,14 +1082,14 @@
      "stderr_tail": []
     },
     "madge": {
-     "cold": 0.7930883330118377,
+     "cold": 0.6498417499997231,
      "warm": [
-      0.8370964170026127,
-      0.8438646249996964,
-      0.799942458019359
+      0.6619532500008063,
+      0.6304051659999459,
+      0.6255675000002157
      ],
-     "median": 0.8370964170026127,
-     "peak_rss_mb": 291.28125,
+     "median": 0.6304051659999459,
+     "peak_rss_mb": 295.34375,
      "exits": [
       0,
       0,
@@ -1109,14 +1099,14 @@
      "stderr_tail": []
     },
     "eslint": {
-     "cold": 1.0229280409985222,
+     "cold": 0.7419762499994249,
      "warm": [
-      0.887691417010501,
-      0.9442723329993896,
-      0.92306900001131
+      0.71279662500001,
+      0.722379708000517,
+      0.6888512909999918
      ],
-     "median": 0.92306900001131,
-     "peak_rss_mb": 403.15625,
+     "median": 0.71279662500001,
+     "peak_rss_mb": 399.015625,
      "exits": [
       0,
       0,
@@ -1129,28 +1119,28 @@
    "determinism": {
     "O1": {
      "runs": 4,
-     "diagnostics": 212,
+     "diagnostics": 210,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "5a1eac9a2de8b31a",
-      "5a1eac9a2de8b31a",
-      "5a1eac9a2de8b31a",
-      "5a1eac9a2de8b31a"
+      "a18531ec66a14472",
+      "a18531ec66a14472",
+      "a18531ec66a14472",
+      "a18531ec66a14472"
      ]
     },
     "O2": {
      "runs": 4,
-     "diagnostics": 221,
+     "diagnostics": 219,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "c0defed075f02ae4",
-      "c0defed075f02ae4",
-      "c0defed075f02ae4",
-      "c0defed075f02ae4"
+      "c776fb431f808182",
+      "c776fb431f808182",
+      "c776fb431f808182",
+      "c776fb431f808182"
      ]
     }
    },
@@ -1164,44 +1154,44 @@
      "jaccard": 0.926
     },
     "unused_exports/knip": {
-     "vibepiler": 1,
+     "vibepiler": 112,
      "tool": 18,
-     "both": 1,
-     "vibepiler_only": 0,
-     "tool_only": 17,
-     "jaccard": 0.056
+     "both": 12,
+     "vibepiler_only": 100,
+     "tool_only": 6,
+     "jaccard": 0.102
     },
     "unused_exports_broad/knip": {
-     "vibepiler": 113,
+     "vibepiler": 124,
      "tool": 18,
-     "both": 1,
+     "both": 12,
      "vibepiler_only": 112,
-     "tool_only": 17,
-     "jaccard": 0.008
+     "tool_only": 6,
+     "jaccard": 0.092
     },
     "unused_exports_broad/knip (files neither flags)": {
-     "vibepiler": 1,
+     "vibepiler": 12,
      "tool": 18,
-     "both": 1,
+     "both": 12,
      "vibepiler_only": 0,
-     "tool_only": 17,
-     "jaccard": 0.056
+     "tool_only": 6,
+     "jaccard": 0.667
     },
     "unused_exports_broad/knip values only": {
-     "vibepiler": 113,
+     "vibepiler": 124,
      "tool": 16,
-     "both": 0,
+     "both": 11,
      "vibepiler_only": 113,
-     "tool_only": 16,
-     "jaccard": 0.0
+     "tool_only": 5,
+     "jaccard": 0.085
     },
     "unused_exports_broad/ts-prune": {
-     "vibepiler": 113,
+     "vibepiler": 124,
      "tool": 190,
-     "both": 111,
+     "both": 122,
      "vibepiler_only": 2,
-     "tool_only": 79,
-     "jaccard": 0.578
+     "tool_only": 68,
+     "jaccard": 0.635
     },
     "knip/ts-prune (tool vs tool)": {
      "vibepiler": 18,
@@ -1212,12 +1202,12 @@
      "jaccard": 0.095
     },
     "unused_exports_broad/ts-unused-exports": {
-     "vibepiler": 113,
+     "vibepiler": 124,
      "tool": 197,
-     "both": 111,
+     "both": 122,
      "vibepiler_only": 2,
-     "tool_only": 86,
-     "jaccard": 0.558
+     "tool_only": 75,
+     "jaccard": 0.613
     },
     "knip/ts-unused-exports (tool vs tool)": {
      "vibepiler": 18,
@@ -1228,12 +1218,12 @@
      "jaccard": 0.091
     },
     "unused_deps/knip": {
-     "vibepiler": 11,
+     "vibepiler": 7,
      "tool": 38,
-     "both": 7,
-     "vibepiler_only": 4,
-     "tool_only": 31,
-     "jaccard": 0.167
+     "both": 6,
+     "vibepiler_only": 1,
+     "tool_only": 32,
+     "jaccard": 0.154
     },
     "undeclared_deps/knip": {
      "vibepiler": 1,
@@ -1244,20 +1234,20 @@
      "jaccard": 0.0
     },
     "unused_deps/depcheck": {
-     "vibepiler": 11,
+     "vibepiler": 7,
      "tool": 19,
-     "both": 8,
-     "vibepiler_only": 3,
-     "tool_only": 11,
-     "jaccard": 0.364
+     "both": 7,
+     "vibepiler_only": 0,
+     "tool_only": 12,
+     "jaccard": 0.368
     },
     "unused_deps_all_manifests/depcheck": {
-     "vibepiler": 11,
+     "vibepiler": 7,
      "tool": 19,
-     "both": 8,
-     "vibepiler_only": 3,
-     "tool_only": 11,
-     "jaccard": 0.364
+     "both": 7,
+     "vibepiler_only": 0,
+     "tool_only": 12,
+     "jaccard": 0.368
     },
     "undeclared_deps/depcheck": {
      "vibepiler": 1,
@@ -1316,13 +1306,13 @@
      "jaccard": null
     },
     "unused_imports/eslint no-unused-vars": {
-     "vibepiler": 18,
+     "vibepiler": 9,
      "tool": 7,
      "both": 7,
-     "vibepiler_only": 11,
+     "vibepiler_only": 2,
      "tool_only": 0,
-     "jaccard": 0.389,
-     "vibepiler_only_name_occurs_elsewhere": 9
+     "jaccard": 0.778,
+     "vibepiler_only_name_occurs_elsewhere": 0
     }
    },
    "workspace_manifests": [
@@ -1365,11 +1355,11 @@
     "cyclomatic": {
      "vibepiler_functions": 130,
      "matched": 117,
-     "exact": 70,
-     "exact_pct": 59.8,
-     "within1_pct": 78.6,
-     "mean_diff": -0.09,
-     "pearson": 0.815,
+     "exact": 73,
+     "exact_pct": 62.4,
+     "within1_pct": 81.2,
+     "mean_diff": -0.3,
+     "pearson": 0.879,
      "tool_functions": 339,
      "flags": {
       "vibepiler": 0,
@@ -1423,15 +1413,15 @@
     "high-cognitive-complexity": 1,
     "bloated-module": 10,
     "dead-symbol": 1,
-    "unused-dependency": 11,
-    "unused-import": 18,
+    "unused-dependency": 7,
+    "unused-import": 9,
     "near-duplicate-function": 5,
     "single-use-helper": 2,
     "long-function": 10,
     "tiny-module": 7,
-    "unused-export": 1,
+    "unused-export": 112,
     "unreachable-module": 25,
-    "unreachable-symbol": 120,
+    "unreachable-symbol": 20,
     "thin-wrapper": 2
    },
    "kinds_O1": {
@@ -1440,14 +1430,14 @@
     "high-cognitive-complexity": 1,
     "bloated-module": 10,
     "dead-symbol": 1,
-    "unused-dependency": 11,
-    "unused-import": 18,
+    "unused-dependency": 7,
+    "unused-import": 9,
     "single-use-helper": 2,
     "long-function": 10,
     "tiny-module": 7,
-    "unused-export": 1,
+    "unused-export": 112,
     "unreachable-module": 25,
-    "unreachable-symbol": 120,
+    "unreachable-symbol": 20,
     "thin-wrapper": 2
    }
   },
@@ -1462,14 +1452,14 @@
    "vibepiler_files": 535,
    "speed": {
     "vibepiler-O1": {
-     "cold": 5.3133469999884255,
+     "cold": 4.738328292000006,
      "warm": [
-      5.28249991699704,
-      5.231068082997808,
-      5.225657250004588
+      4.664172916999632,
+      4.57598283399966,
+      4.638727458000176
      ],
-     "median": 5.231068082997808,
-     "peak_rss_mb": 443.140625,
+     "median": 4.638727458000176,
+     "peak_rss_mb": 447.4375,
      "exits": [
       0,
       0,
@@ -1479,14 +1469,14 @@
      "stderr_tail": []
     },
     "vibepiler-O2": {
-     "cold": 5.6000120409880765,
+     "cold": 4.891670707999765,
      "warm": [
-      5.470518749993062,
-      5.417340250016423,
-      5.481904125015717
+      4.897767166000449,
+      4.853274708999379,
+      4.8177158749995215
      ],
-     "median": 5.470518749993062,
-     "peak_rss_mb": 454.96875,
+     "median": 4.853274708999379,
+     "peak_rss_mb": 460.671875,
      "exits": [
       0,
       0,
@@ -1496,14 +1486,14 @@
      "stderr_tail": []
     },
     "knip": {
-     "cold": 1.9295174169819802,
+     "cold": 0.9341348339994511,
      "warm": [
-      1.1142548750212882,
-      1.1670988340047188,
-      1.187435750005534
+      0.8271604999999909,
+      0.850945000000138,
+      0.8546270000006189
      ],
-     "median": 1.1670988340047188,
-     "peak_rss_mb": 439.546875,
+     "median": 0.850945000000138,
+     "peak_rss_mb": 414.765625,
      "exits": [
       0,
       0,
@@ -1513,14 +1503,14 @@
      "stderr_tail": []
     },
     "ts-prune": {
-     "cold": 4.583357458002865,
+     "cold": 3.569427999999789,
      "warm": [
-      4.962961332988925,
-      4.450201250001555,
-      4.444405791989993
+      3.4658898330008014,
+      3.4660588329998063,
+      3.4095625829995697
      ],
-     "median": 4.450201250001555,
-     "peak_rss_mb": 1034.515625,
+     "median": 3.4658898330008014,
+     "peak_rss_mb": 1026.96875,
      "exits": [
       0,
       0,
@@ -1530,14 +1520,14 @@
      "stderr_tail": []
     },
     "ts-unused-exports": {
-     "cold": 0.7102153339947108,
+     "cold": 0.585566874999131,
      "warm": [
-      0.6856400830147322,
-      0.6985823329887353,
-      0.7094623330049217
+      0.5804805000007036,
+      0.5876864579995527,
+      0.5755572910002229
      ],
-     "median": 0.6985823329887353,
-     "peak_rss_mb": 272.953125,
+     "median": 0.5804805000007036,
+     "peak_rss_mb": 239.390625,
      "exits": [
       1,
       1,
@@ -1547,14 +1537,14 @@
      "stderr_tail": []
     },
     "depcheck": {
-     "cold": 5.852796749997651,
+     "cold": 4.056299916999706,
      "warm": [
-      5.125490667007398,
-      4.928392375004478,
-      5.099707874993328
+      4.049936333000005,
+      4.04857895799978,
+      4.093113500000072
      ],
-     "median": 5.099707874993328,
-     "peak_rss_mb": 523.828125,
+     "median": 4.049936333000005,
+     "peak_rss_mb": 512.3125,
      "exits": [
       0,
       0,
@@ -1564,14 +1554,14 @@
      "stderr_tail": []
     },
     "jscpd": {
-     "cold": 0.213393707992509,
+     "cold": 0.14454454099995928,
      "warm": [
-      0.134328167012427,
-      0.15114762500161305,
-      0.22419391700532287
+      0.13147979199948168,
+      0.12533804200029408,
+      0.11078529099995649
      ],
-     "median": 0.15114762500161305,
-     "peak_rss_mb": 179.390625,
+     "median": 0.12533804200029408,
+     "peak_rss_mb": 178.375,
      "exits": [
       0,
       0,
@@ -1581,14 +1571,14 @@
      "stderr_tail": []
     },
     "madge": {
-     "cold": 3.5008707090164535,
+     "cold": 2.900624541999605,
      "warm": [
-      3.4686189579952043,
-      3.7539526660111733,
-      3.48061100000632
+      2.9104690409994873,
+      2.9019432080003753,
+      2.9059673749998183
      ],
-     "median": 3.48061100000632,
-     "peak_rss_mb": 730.5625,
+     "median": 2.9059673749998183,
+     "peak_rss_mb": 677.421875,
      "exits": [
       1,
       1,
@@ -1598,14 +1588,14 @@
      "stderr_tail": []
     },
     "eslint": {
-     "cold": 4.794818957976531,
+     "cold": 3.819559958999889,
      "warm": [
-      4.93621987500228,
-      4.842557666997891,
-      4.878517709003063
+      3.7909762500003126,
+      3.8230911660002675,
+      3.776465124999959
      ],
-     "median": 4.878517709003063,
-     "peak_rss_mb": 1193.4375,
+     "median": 3.7909762500003126,
+     "peak_rss_mb": 936.890625,
      "exits": [
       0,
       0,
@@ -1618,79 +1608,79 @@
    "determinism": {
     "O1": {
      "runs": 4,
-     "diagnostics": 1734,
+     "diagnostics": 1323,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "4c9fa67dc7fac229",
-      "4c9fa67dc7fac229",
-      "4c9fa67dc7fac229",
-      "4c9fa67dc7fac229"
+      "557124bdb99f51d9",
+      "557124bdb99f51d9",
+      "557124bdb99f51d9",
+      "557124bdb99f51d9"
      ]
     },
     "O2": {
      "runs": 4,
-     "diagnostics": 1776,
+     "diagnostics": 1365,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "29af7eda24a4e112",
-      "29af7eda24a4e112",
-      "29af7eda24a4e112",
-      "29af7eda24a4e112"
+      "6c490e9ff17f123c",
+      "6c490e9ff17f123c",
+      "6c490e9ff17f123c",
+      "6c490e9ff17f123c"
      ]
     }
    },
    "agreement": {
     "unused_files/knip": {
-     "vibepiler": 31,
+     "vibepiler": 10,
      "tool": 20,
-     "both": 14,
-     "vibepiler_only": 17,
-     "tool_only": 6,
-     "jaccard": 0.378
+     "both": 10,
+     "vibepiler_only": 0,
+     "tool_only": 10,
+     "jaccard": 0.5
     },
     "unused_exports/knip": {
-     "vibepiler": 155,
+     "vibepiler": 84,
      "tool": 197,
-     "both": 78,
-     "vibepiler_only": 77,
-     "tool_only": 119,
-     "jaccard": 0.285
+     "both": 77,
+     "vibepiler_only": 7,
+     "tool_only": 120,
+     "jaccard": 0.377
     },
     "unused_exports_broad/knip": {
-     "vibepiler": 209,
+     "vibepiler": 92,
      "tool": 197,
-     "both": 85,
-     "vibepiler_only": 124,
-     "tool_only": 112,
-     "jaccard": 0.265
+     "both": 81,
+     "vibepiler_only": 11,
+     "tool_only": 116,
+     "jaccard": 0.389
     },
     "unused_exports_broad/knip (files neither flags)": {
-     "vibepiler": 181,
-     "tool": 190,
-     "both": 78,
-     "vibepiler_only": 103,
-     "tool_only": 112,
-     "jaccard": 0.266
+     "vibepiler": 82,
+     "tool": 197,
+     "both": 81,
+     "vibepiler_only": 1,
+     "tool_only": 116,
+     "jaccard": 0.409
     },
     "unused_exports_broad/knip values only": {
-     "vibepiler": 209,
+     "vibepiler": 92,
      "tool": 161,
-     "both": 74,
-     "vibepiler_only": 135,
-     "tool_only": 87,
-     "jaccard": 0.25
+     "both": 71,
+     "vibepiler_only": 21,
+     "tool_only": 90,
+     "jaccard": 0.39
     },
     "unused_exports_broad/ts-prune": {
-     "vibepiler": 209,
+     "vibepiler": 92,
      "tool": 412,
-     "both": 77,
-     "vibepiler_only": 132,
-     "tool_only": 335,
-     "jaccard": 0.142
+     "both": 69,
+     "vibepiler_only": 23,
+     "tool_only": 343,
+     "jaccard": 0.159
     },
     "knip/ts-prune (tool vs tool)": {
      "vibepiler": 197,
@@ -1701,12 +1691,12 @@
      "jaccard": 0.4
     },
     "unused_exports_broad/ts-unused-exports": {
-     "vibepiler": 209,
+     "vibepiler": 92,
      "tool": 334,
-     "both": 79,
-     "vibepiler_only": 130,
-     "tool_only": 255,
-     "jaccard": 0.17
+     "both": 69,
+     "vibepiler_only": 23,
+     "tool_only": 265,
+     "jaccard": 0.193
     },
     "knip/ts-unused-exports (tool vs tool)": {
      "vibepiler": 197,
@@ -1717,44 +1707,44 @@
      "jaccard": 0.483
     },
     "unused_deps/knip": {
-     "vibepiler": 27,
+     "vibepiler": 23,
      "tool": 37,
-     "both": 22,
-     "vibepiler_only": 5,
-     "tool_only": 15,
-     "jaccard": 0.524
+     "both": 21,
+     "vibepiler_only": 2,
+     "tool_only": 16,
+     "jaccard": 0.538
     },
     "undeclared_deps/knip": {
-     "vibepiler": 36,
+     "vibepiler": 23,
      "tool": 19,
      "both": 16,
-     "vibepiler_only": 20,
+     "vibepiler_only": 7,
      "tool_only": 3,
-     "jaccard": 0.41
+     "jaccard": 0.615
     },
     "unused_deps/depcheck": {
-     "vibepiler": 27,
+     "vibepiler": 23,
      "tool": 53,
      "both": 23,
-     "vibepiler_only": 4,
+     "vibepiler_only": 0,
      "tool_only": 30,
-     "jaccard": 0.404
+     "jaccard": 0.434
     },
     "unused_deps_all_manifests/depcheck": {
-     "vibepiler": 35,
+     "vibepiler": 26,
      "tool": 61,
-     "both": 29,
-     "vibepiler_only": 6,
-     "tool_only": 32,
-     "jaccard": 0.433
+     "both": 25,
+     "vibepiler_only": 1,
+     "tool_only": 36,
+     "jaccard": 0.403
     },
     "undeclared_deps/depcheck": {
-     "vibepiler": 36,
+     "vibepiler": 23,
      "tool": 40,
-     "both": 36,
+     "both": 23,
      "vibepiler_only": 0,
-     "tool_only": 4,
-     "jaccard": 0.9
+     "tool_only": 17,
+     "jaccard": 0.575
     },
     "duplicate_functions/jscpd": {
      "vibepiler": 87,
@@ -1781,37 +1771,37 @@
      "jaccard": 0.299
     },
     "cycle_modules/madge": {
-     "vibepiler": 282,
+     "vibepiler": 293,
      "tool": 248,
-     "both": 239,
-     "vibepiler_only": 43,
-     "tool_only": 9,
-     "jaccard": 0.821
+     "both": 248,
+     "vibepiler_only": 45,
+     "tool_only": 0,
+     "jaccard": 0.846
     },
     "cycle_modules/madge graph SCC": {
-     "vibepiler": 282,
+     "vibepiler": 293,
      "tool": 293,
-     "both": 282,
+     "both": 293,
      "vibepiler_only": 0,
-     "tool_only": 11,
-     "jaccard": 0.962
+     "tool_only": 0,
+     "jaccard": 1.0
     },
     "swallowed_exceptions/eslint no-empty": {
-     "vibepiler": 7,
+     "vibepiler": 8,
      "tool": 6,
-     "both": 5,
+     "both": 6,
      "vibepiler_only": 2,
-     "tool_only": 1,
-     "jaccard": 0.625
+     "tool_only": 0,
+     "jaccard": 0.75
     },
     "unused_imports/eslint no-unused-vars": {
-     "vibepiler": 133,
+     "vibepiler": 63,
      "tool": 2,
      "both": 1,
-     "vibepiler_only": 132,
+     "vibepiler_only": 62,
      "tool_only": 1,
-     "jaccard": 0.007,
-     "vibepiler_only_name_occurs_elsewhere": 85
+     "jaccard": 0.016,
+     "vibepiler_only_name_occurs_elsewhere": 15
     }
    },
    "workspace_manifests": [
@@ -1860,7 +1850,7 @@
     "vibepiler_sizes": [
      3,
      4,
-     275
+     286
     ],
     "madge_scc_sizes": [
      3,
@@ -1872,27 +1862,27 @@
     "cyclomatic": {
      "vibepiler_functions": 2410,
      "matched": 1501,
-     "exact": 1143,
-     "exact_pct": 76.1,
-     "within1_pct": 88.3,
-     "mean_diff": 0.29,
-     "pearson": 0.667,
+     "exact": 1175,
+     "exact_pct": 78.3,
+     "within1_pct": 90.4,
+     "mean_diff": 0.03,
+     "pearson": 0.709,
      "tool_functions": 6848,
      "flags": {
-      "vibepiler": 190,
+      "vibepiler": 164,
       "tool": 226,
       "both": 58,
-      "vibepiler_only": 132,
+      "vibepiler_only": 106,
       "tool_only": 168,
-      "jaccard": 0.162
+      "jaccard": 0.175
      },
      "flags_on_matched": {
-      "vibepiler": 190,
+      "vibepiler": 164,
       "tool": 74,
       "both": 58,
-      "vibepiler_only": 132,
+      "vibepiler_only": 106,
       "tool_only": 16,
-      "jaccard": 0.282
+      "jaccard": 0.322
      }
     },
     "cognitive": {
@@ -1925,69 +1915,69 @@
    "eslint_parse_failures": [],
    "kinds": {
     "import-cycle": 3,
-    "undeclared-dependency": 43,
-    "unused-dependency": 35,
-    "bloated-module": 10,
+    "undeclared-dependency": 28,
+    "unused-dependency": 26,
     "duplicate-function": 32,
-    "high-complexity": 190,
+    "bloated-module": 10,
     "high-cognitive-complexity": 180,
-    "dead-symbol": 46,
-    "unimplemented-interface": 10,
     "dead-store": 97,
+    "high-complexity": 164,
     "pass-through-wrapper": 11,
-    "swallowed-exception": 7,
-    "god-module": 18,
+    "swallowed-exception": 8,
+    "dead-symbol": 39,
+    "unimplemented-interface": 6,
+    "god-module": 20,
     "indirection-chain": 15,
-    "unreachable-module": 31,
-    "unreachable-symbol": 190,
-    "unused-import": 133,
-    "unused-export": 155,
+    "unused-import": 63,
     "long-function": 266,
-    "thin-wrapper": 91,
+    "thin-wrapper": 96,
     "near-duplicate-function": 10,
-    "redundant-try": 5,
+    "redundant-try": 7,
     "log-and-reraise": 6,
+    "tiny-module": 4,
+    "unreachable-module": 10,
+    "unused-export": 84,
     "namespace-class": 4,
-    "single-use-helper": 39,
+    "single-use-helper": 41,
+    "unreachable-symbol": 35,
     "unused-param": 11,
     "stub-function": 6,
     "deep-nesting": 30,
-    "tiny-module": 4,
     "too-many-params": 38,
-    "test-only": 55,
+    "test-only": 10,
     "hub-function": 2,
     "class-as-function": 3
    },
    "kinds_O1": {
     "import-cycle": 3,
-    "undeclared-dependency": 43,
-    "unused-dependency": 35,
+    "undeclared-dependency": 28,
+    "unused-dependency": 26,
     "bloated-module": 10,
-    "high-complexity": 190,
     "high-cognitive-complexity": 180,
-    "dead-symbol": 46,
-    "unimplemented-interface": 10,
     "dead-store": 97,
+    "high-complexity": 164,
     "pass-through-wrapper": 11,
-    "swallowed-exception": 7,
-    "god-module": 18,
+    "swallowed-exception": 8,
+    "dead-symbol": 39,
+    "unimplemented-interface": 6,
+    "god-module": 20,
     "indirection-chain": 15,
-    "unreachable-module": 31,
-    "unreachable-symbol": 190,
-    "unused-import": 133,
-    "unused-export": 155,
+    "unused-import": 63,
     "long-function": 266,
-    "thin-wrapper": 91,
-    "redundant-try": 5,
+    "thin-wrapper": 96,
+    "redundant-try": 7,
     "log-and-reraise": 6,
+    "tiny-module": 4,
+    "unreachable-module": 10,
+    "unused-export": 84,
     "namespace-class": 4,
-    "single-use-helper": 39,
+    "single-use-helper": 41,
+    "unreachable-symbol": 35,
     "unused-param": 11,
     "stub-function": 6,
     "deep-nesting": 30,
-    "tiny-module": 4,
     "too-many-params": 38,
-    "test-only": 55,
+    "test-only": 10,
     "hub-function": 2,
     "class-as-function": 3
    }
@@ -2003,14 +1993,14 @@
    "vibepiler_files": 121,
    "speed": {
     "vibepiler-O1": {
-     "cold": 0.6244310830079485,
+     "cold": 0.5416017500001544,
      "warm": [
-      0.596080624993192,
-      0.5851353339967318,
-      0.6028770830016583
+      0.5148517919997175,
+      0.5310336660004396,
+      0.5158872920001158
      ],
-     "median": 0.596080624993192,
-     "peak_rss_mb": 89.484375,
+     "median": 0.5158872920001158,
+     "peak_rss_mb": 89.140625,
      "exits": [
       0,
       0,
@@ -2020,14 +2010,14 @@
      "stderr_tail": []
     },
     "vibepiler-O2": {
-     "cold": 0.6181455829937477,
+     "cold": 0.5313450829999056,
      "warm": [
-      0.6070078749908134,
-      0.6044320840155706,
-      0.633276874985313
+      0.522888082999998,
+      0.5303287919996365,
+      0.5213467909998144
      ],
-     "median": 0.6070078749908134,
-     "peak_rss_mb": 90.265625,
+     "median": 0.522888082999998,
+     "peak_rss_mb": 90.125,
      "exits": [
       0,
       0,
@@ -2037,14 +2027,14 @@
      "stderr_tail": []
     },
     "knip": {
-     "cold": 0.47752549999859184,
+     "cold": 0.3683629170000131,
      "warm": [
-      0.49264700000640005,
-      0.4550498749886174,
-      0.46888600001693703
+      0.34278812499997,
+      0.33710545800022373,
+      0.32466733299952466
      ],
-     "median": 0.46888600001693703,
-     "peak_rss_mb": 138.859375,
+     "median": 0.33710545800022373,
+     "peak_rss_mb": 133.109375,
      "exits": [
       0,
       0,
@@ -2054,14 +2044,14 @@
      "stderr_tail": []
     },
     "ts-prune": {
-     "cold": 0.7925722079817206,
+     "cold": 0.5365810000002966,
      "warm": [
-      0.6924568329995964,
-      0.6461488750064746,
-      0.6614598750020377
+      0.5265657919999285,
+      0.5264102920000369,
+      0.5366447079995851
      ],
-     "median": 0.6614598750020377,
-     "peak_rss_mb": 381.046875,
+     "median": 0.5265657919999285,
+     "peak_rss_mb": 343.328125,
      "exits": [
       0,
       0,
@@ -2071,14 +2061,14 @@
      "stderr_tail": []
     },
     "ts-unused-exports": {
-     "cold": 0.29251025000121444,
+     "cold": 0.24665483300032065,
      "warm": [
-      0.319464208005229,
-      0.3036128749954514,
-      0.29072654200717807
+      0.24921154200001183,
+      0.25056341599974985,
+      0.24734508299934532
      ],
-     "median": 0.3036128749954514,
-     "peak_rss_mb": 152.875,
+     "median": 0.24921154200001183,
+     "peak_rss_mb": 137.59375,
      "exits": [
       1,
       1,
@@ -2088,14 +2078,14 @@
      "stderr_tail": []
     },
     "depcheck": {
-     "cold": 1.3543124159914441,
+     "cold": 1.1266634579997117,
      "warm": [
-      1.352421333984239,
-      1.330677417019615,
-      1.403181957983179
+      1.0979617499997403,
+      1.1046500000002197,
+      1.0973264579997704
      ],
-     "median": 1.352421333984239,
-     "peak_rss_mb": 252.40625,
+     "median": 1.0979617499997403,
+     "peak_rss_mb": 231.296875,
      "exits": [
       0,
       0,
@@ -2105,14 +2095,14 @@
      "stderr_tail": []
     },
     "jscpd": {
-     "cold": 0.12864962499588728,
+     "cold": 0.0819058330007465,
      "warm": [
-      0.0676111250068061,
-      0.0743920000095386,
-      0.09503329198923893
+      0.07465233399943827,
+      0.07574195800043526,
+      0.06742412499988859
      ],
-     "median": 0.0743920000095386,
-     "peak_rss_mb": 41.203125,
+     "median": 0.07465233399943827,
+     "peak_rss_mb": 41.21875,
      "exits": [
       0,
       0,
@@ -2122,14 +2112,14 @@
      "stderr_tail": []
     },
     "madge": {
-     "cold": 0.9033730830124114,
+     "cold": 0.630913375000091,
      "warm": [
-      0.7913977499993052,
-      0.804485750006279,
-      0.7978576250025071
+      0.6536528749993522,
+      0.6549312919996737,
+      0.6653422919998775
      ],
-     "median": 0.7978576250025071,
-     "peak_rss_mb": 332.953125,
+     "median": 0.6549312919996737,
+     "peak_rss_mb": 325.359375,
      "exits": [
       0,
       0,
@@ -2139,14 +2129,14 @@
      "stderr_tail": []
     },
     "eslint": {
-     "cold": 1.6684495000226889,
+     "cold": 0.7545201670000097,
      "warm": [
-      0.9530345420062076,
-      0.900194374989951,
-      0.936320834007347
+      0.730217833000097,
+      0.7580719580000732,
+      0.7575733749999927
      ],
-     "median": 0.936320834007347,
-     "peak_rss_mb": 418.546875,
+     "median": 0.7575733749999927,
+     "peak_rss_mb": 415.078125,
      "exits": [
       0,
       0,
@@ -2159,79 +2149,79 @@
    "determinism": {
     "O1": {
      "runs": 4,
-     "diagnostics": 120,
+     "diagnostics": 73,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "f50c7b653a312881",
-      "f50c7b653a312881",
-      "f50c7b653a312881",
-      "f50c7b653a312881"
+      "7d74a0e6ccf00891",
+      "7d74a0e6ccf00891",
+      "7d74a0e6ccf00891",
+      "7d74a0e6ccf00891"
      ]
     },
     "O2": {
      "runs": 4,
-     "diagnostics": 128,
+     "diagnostics": 81,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "0cf676c0f27ec0cf",
-      "0cf676c0f27ec0cf",
-      "0cf676c0f27ec0cf",
-      "0cf676c0f27ec0cf"
+      "53c795177f770632",
+      "53c795177f770632",
+      "53c795177f770632",
+      "53c795177f770632"
      ]
     }
    },
    "agreement": {
     "unused_files/knip": {
-     "vibepiler": 3,
+     "vibepiler": 1,
      "tool": 1,
      "both": 1,
-     "vibepiler_only": 2,
+     "vibepiler_only": 0,
      "tool_only": 0,
-     "jaccard": 0.333
+     "jaccard": 1.0
     },
     "unused_exports/knip": {
-     "vibepiler": 25,
+     "vibepiler": 16,
      "tool": 22,
-     "both": 3,
-     "vibepiler_only": 22,
-     "tool_only": 19,
-     "jaccard": 0.068
+     "both": 9,
+     "vibepiler_only": 7,
+     "tool_only": 13,
+     "jaccard": 0.31
     },
     "unused_exports_broad/knip": {
-     "vibepiler": 29,
+     "vibepiler": 17,
      "tool": 22,
-     "both": 4,
-     "vibepiler_only": 25,
-     "tool_only": 18,
-     "jaccard": 0.085
+     "both": 10,
+     "vibepiler_only": 7,
+     "tool_only": 12,
+     "jaccard": 0.345
     },
     "unused_exports_broad/knip (files neither flags)": {
-     "vibepiler": 28,
+     "vibepiler": 16,
      "tool": 22,
-     "both": 4,
-     "vibepiler_only": 24,
-     "tool_only": 18,
-     "jaccard": 0.087
+     "both": 10,
+     "vibepiler_only": 6,
+     "tool_only": 12,
+     "jaccard": 0.357
     },
     "unused_exports_broad/knip values only": {
-     "vibepiler": 29,
+     "vibepiler": 17,
      "tool": 16,
-     "both": 2,
-     "vibepiler_only": 27,
-     "tool_only": 14,
-     "jaccard": 0.047
+     "both": 8,
+     "vibepiler_only": 9,
+     "tool_only": 8,
+     "jaccard": 0.32
     },
     "unused_exports_broad/ts-prune": {
-     "vibepiler": 29,
+     "vibepiler": 17,
      "tool": 65,
-     "both": 5,
-     "vibepiler_only": 24,
-     "tool_only": 60,
-     "jaccard": 0.056
+     "both": 11,
+     "vibepiler_only": 6,
+     "tool_only": 54,
+     "jaccard": 0.155
     },
     "knip/ts-prune (tool vs tool)": {
      "vibepiler": 22,
@@ -2242,12 +2232,12 @@
      "jaccard": 0.338
     },
     "unused_exports_broad/ts-unused-exports": {
-     "vibepiler": 29,
+     "vibepiler": 17,
      "tool": 55,
-     "both": 5,
-     "vibepiler_only": 24,
-     "tool_only": 50,
-     "jaccard": 0.063
+     "both": 11,
+     "vibepiler_only": 6,
+     "tool_only": 44,
+     "jaccard": 0.18
     },
     "knip/ts-unused-exports (tool vs tool)": {
      "vibepiler": 22,
@@ -2346,13 +2336,13 @@
      "jaccard": 0.0
     },
     "unused_imports/eslint no-unused-vars": {
-     "vibepiler": 3,
+     "vibepiler": 1,
      "tool": 0,
      "both": 0,
-     "vibepiler_only": 3,
+     "vibepiler_only": 1,
      "tool_only": 0,
      "jaccard": 0.0,
-     "vibepiler_only_name_occurs_elsewhere": 3
+     "vibepiler_only_name_occurs_elsewhere": 1
     }
    },
    "workspace_manifests": [
@@ -2397,27 +2387,27 @@
     "cyclomatic": {
      "vibepiler_functions": 222,
      "matched": 221,
-     "exact": 163,
-     "exact_pct": 73.8,
-     "within1_pct": 89.6,
-     "mean_diff": 0.05,
-     "pearson": 0.928,
+     "exact": 166,
+     "exact_pct": 75.1,
+     "within1_pct": 90.5,
+     "mean_diff": -0.06,
+     "pearson": 0.944,
      "tool_functions": 459,
      "flags": {
-      "vibepiler": 6,
+      "vibepiler": 5,
       "tool": 7,
       "both": 5,
-      "vibepiler_only": 1,
+      "vibepiler_only": 0,
       "tool_only": 2,
-      "jaccard": 0.625
+      "jaccard": 0.714
      },
      "flags_on_matched": {
-      "vibepiler": 6,
+      "vibepiler": 5,
       "tool": 7,
       "both": 5,
-      "vibepiler_only": 1,
+      "vibepiler_only": 0,
       "tool_only": 2,
-      "jaccard": 0.625
+      "jaccard": 0.714
      }
     },
     "cognitive": {
@@ -2451,41 +2441,37 @@
    "kinds": {
     "unused-dependency": 3,
     "swallowed-exception": 1,
-    "bloated-module": 10,
-    "high-complexity": 6,
+    "high-complexity": 5,
     "duplicate-function": 4,
-    "dead-symbol": 1,
-    "unimplemented-interface": 1,
+    "bloated-module": 6,
     "pass-through-wrapper": 1,
     "high-cognitive-complexity": 3,
-    "unused-import": 3,
+    "unused-import": 1,
     "thin-wrapper": 3,
     "redundant-try": 1,
     "single-use-helper": 9,
-    "unreachable-symbol": 31,
-    "unused-export": 25,
-    "unreachable-module": 3,
+    "unused-export": 16,
     "long-function": 18,
     "near-duplicate-function": 2,
+    "unreachable-module": 1,
+    "unreachable-symbol": 4,
     "log-and-reraise": 3
    },
    "kinds_O1": {
     "unused-dependency": 3,
     "swallowed-exception": 1,
-    "bloated-module": 8,
-    "high-complexity": 6,
-    "dead-symbol": 1,
-    "unimplemented-interface": 1,
+    "high-complexity": 5,
+    "bloated-module": 4,
     "pass-through-wrapper": 1,
     "high-cognitive-complexity": 3,
-    "unused-import": 3,
+    "unused-import": 1,
     "thin-wrapper": 3,
     "redundant-try": 1,
     "single-use-helper": 9,
-    "unreachable-symbol": 31,
-    "unused-export": 25,
-    "unreachable-module": 3,
+    "unused-export": 16,
     "long-function": 18,
+    "unreachable-module": 1,
+    "unreachable-symbol": 4,
     "log-and-reraise": 3
    }
   },
@@ -2500,14 +2486,14 @@
    "vibepiler_files": 42,
    "speed": {
     "vibepiler-O1": {
-     "cold": 0.8926453330204822,
+     "cold": 0.7927937920003387,
      "warm": [
-      0.8733904999971855,
-      0.861552207992645,
-      0.8750792090140749
+      0.7829027919997316,
+      0.7745701670000926,
+      0.7850553749995015
      ],
-     "median": 0.8733904999971855,
-     "peak_rss_mb": 104.5,
+     "median": 0.7829027919997316,
+     "peak_rss_mb": 104.078125,
      "exits": [
       0,
       0,
@@ -2517,14 +2503,14 @@
      "stderr_tail": []
     },
     "vibepiler-O2": {
-     "cold": 0.937658583978191,
+     "cold": 0.8059545839996645,
      "warm": [
-      1.0361408749886323,
-      0.9059661659994163,
-      0.8844767499831505
+      0.8192839590001313,
+      0.817667917000108,
+      0.7928948750004565
      ],
-     "median": 0.9059661659994163,
-     "peak_rss_mb": 106.046875,
+     "median": 0.817667917000108,
+     "peak_rss_mb": 107.71875,
      "exits": [
       0,
       0,
@@ -2534,14 +2520,14 @@
      "stderr_tail": []
     },
     "knip": {
-     "cold": 0.3594862079771701,
+     "cold": 0.2839312919995791,
      "warm": [
-      0.35557570797391236,
-      0.39082979201339185,
-      0.3554758749960456
+      0.27300916599961056,
+      0.2857932080005412,
+      0.27940658399984386
      ],
-     "median": 0.35557570797391236,
-     "peak_rss_mb": 129.53125,
+     "median": 0.27940658399984386,
+     "peak_rss_mb": 116.84375,
      "exits": [
       0,
       0,
@@ -2551,14 +2537,14 @@
      "stderr_tail": []
     },
     "ts-prune": {
-     "cold": 0.6081235419842415,
+     "cold": 0.477172583000538,
      "warm": [
-      0.5803867499926127,
-      0.5715646249882411,
-      0.6484225419990253
+      0.4725622919995658,
+      0.4690842079999129,
+      0.4751804170000469
      ],
-     "median": 0.5803867499926127,
-     "peak_rss_mb": 378.96875,
+     "median": 0.4725622919995658,
+     "peak_rss_mb": 352.09375,
      "exits": [
       0,
       0,
@@ -2568,14 +2554,14 @@
      "stderr_tail": []
     },
     "ts-unused-exports": {
-     "cold": 0.28703137501724996,
+     "cold": 0.20288670799982356,
      "warm": [
-      0.24711579200811684,
-      0.24139145901426673,
-      0.2579608329979237
+      0.2030732920002265,
+      0.20603200000005018,
+      0.20477437499994267
      ],
-     "median": 0.24711579200811684,
-     "peak_rss_mb": 180.78125,
+     "median": 0.20477437499994267,
+     "peak_rss_mb": 145.21875,
      "exits": [
       1,
       1,
@@ -2585,14 +2571,14 @@
      "stderr_tail": []
     },
     "depcheck": {
-     "cold": 0.5680989159736782,
+     "cold": 0.4794037500005288,
      "warm": [
-      0.6376473749987781,
-      0.5863429999735672,
-      0.5751638330111746
+      0.47601025000039954,
+      0.47246220800025185,
+      0.4683666250002716
      ],
-     "median": 0.5863429999735672,
-     "peak_rss_mb": 260.703125,
+     "median": 0.47246220800025185,
+     "peak_rss_mb": 250.359375,
      "exits": [
       0,
       0,
@@ -2602,14 +2588,14 @@
      "stderr_tail": []
     },
     "jscpd": {
-     "cold": 0.10828470799606293,
+     "cold": 0.08677441700001509,
      "warm": [
-      0.08537062502000481,
-      0.09217829199042171,
-      0.12766958301654086
+      0.07996241600085341,
+      0.07951162500012288,
+      0.07219420899946272
      ],
-     "median": 0.09217829199042171,
-     "peak_rss_mb": 41.296875,
+     "median": 0.07951162500012288,
+     "peak_rss_mb": 41.03125,
      "exits": [
       0,
       0,
@@ -2619,14 +2605,14 @@
      "stderr_tail": []
     },
     "madge": {
-     "cold": 0.6660237499745563,
+     "cold": 0.4742825419998553,
      "warm": [
-      0.6750204999989364,
-      0.6757069999875966,
-      0.6232894999848213
+      0.49300133300039306,
+      0.4905290000006062,
+      0.4814051659996039
      ],
-     "median": 0.6750204999989364,
-     "peak_rss_mb": 334.03125,
+     "median": 0.4905290000006062,
+     "peak_rss_mb": 302.265625,
      "exits": [
       1,
       1,
@@ -2636,14 +2622,14 @@
      "stderr_tail": []
     },
     "eslint": {
-     "cold": 1.4789260840043426,
+     "cold": 0.7430596250005692,
      "warm": [
-      0.9417123749735765,
-      1.0109122089925222,
-      0.9328059160034172
+      0.6988344999999754,
+      0.7249090420000357,
+      0.7076230419997955
      ],
-     "median": 0.9417123749735765,
-     "peak_rss_mb": 472.0,
+     "median": 0.7076230419997955,
+     "peak_rss_mb": 416.28125,
      "exits": [
       0,
       0,
@@ -2656,79 +2642,79 @@
    "determinism": {
     "O1": {
      "runs": 4,
-     "diagnostics": 145,
+     "diagnostics": 124,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "3e8734bb7c74b038",
-      "3e8734bb7c74b038",
-      "3e8734bb7c74b038",
-      "3e8734bb7c74b038"
+      "dff1e2440e27290a",
+      "dff1e2440e27290a",
+      "dff1e2440e27290a",
+      "dff1e2440e27290a"
      ]
     },
     "O2": {
      "runs": 4,
-     "diagnostics": 179,
+     "diagnostics": 162,
      "sorted_identical": true,
      "order_identical": true,
      "graph_identical": true,
      "hashes": [
-      "4f9cfa686237b0a5",
-      "4f9cfa686237b0a5",
-      "4f9cfa686237b0a5",
-      "4f9cfa686237b0a5"
+      "52951ff1e2927405",
+      "52951ff1e2927405",
+      "52951ff1e2927405",
+      "52951ff1e2927405"
      ]
     }
    },
    "agreement": {
     "unused_files/knip": {
-     "vibepiler": 3,
+     "vibepiler": 1,
      "tool": 3,
-     "both": 3,
+     "both": 1,
      "vibepiler_only": 0,
-     "tool_only": 0,
-     "jaccard": 1.0
+     "tool_only": 2,
+     "jaccard": 0.333
     },
     "unused_exports/knip": {
-     "vibepiler": 3,
+     "vibepiler": 1,
      "tool": 4,
-     "both": 2,
-     "vibepiler_only": 1,
-     "tool_only": 2,
-     "jaccard": 0.4
+     "both": 1,
+     "vibepiler_only": 0,
+     "tool_only": 3,
+     "jaccard": 0.25
     },
     "unused_exports_broad/knip": {
-     "vibepiler": 5,
+     "vibepiler": 1,
      "tool": 4,
-     "both": 2,
-     "vibepiler_only": 3,
-     "tool_only": 2,
-     "jaccard": 0.286
+     "both": 1,
+     "vibepiler_only": 0,
+     "tool_only": 3,
+     "jaccard": 0.25
     },
     "unused_exports_broad/knip (files neither flags)": {
-     "vibepiler": 5,
+     "vibepiler": 1,
      "tool": 4,
-     "both": 2,
-     "vibepiler_only": 3,
-     "tool_only": 2,
-     "jaccard": 0.286
+     "both": 1,
+     "vibepiler_only": 0,
+     "tool_only": 3,
+     "jaccard": 0.25
     },
     "unused_exports_broad/knip values only": {
-     "vibepiler": 5,
+     "vibepiler": 1,
      "tool": 1,
      "both": 0,
-     "vibepiler_only": 5,
+     "vibepiler_only": 1,
      "tool_only": 1,
      "jaccard": 0.0
     },
     "unused_exports_broad/ts-prune": {
-     "vibepiler": 5,
+     "vibepiler": 1,
      "tool": 21,
-     "both": 2,
-     "vibepiler_only": 3,
-     "tool_only": 19,
-     "jaccard": 0.083
+     "both": 1,
+     "vibepiler_only": 0,
+     "tool_only": 20,
+     "jaccard": 0.048
     },
     "knip/ts-prune (tool vs tool)": {
      "vibepiler": 4,
@@ -2739,12 +2725,12 @@
      "jaccard": 0.19
     },
     "unused_exports_broad/ts-unused-exports": {
-     "vibepiler": 5,
+     "vibepiler": 1,
      "tool": 21,
-     "both": 2,
-     "vibepiler_only": 3,
-     "tool_only": 19,
-     "jaccard": 0.083
+     "both": 1,
+     "vibepiler_only": 0,
+     "tool_only": 20,
+     "jaccard": 0.048
     },
     "knip/ts-unused-exports (tool vs tool)": {
      "vibepiler": 4,
@@ -2755,12 +2741,12 @@
      "jaccard": 0.19
     },
     "unused_deps/knip": {
-     "vibepiler": 3,
+     "vibepiler": 0,
      "tool": 1,
-     "both": 1,
-     "vibepiler_only": 2,
-     "tool_only": 0,
-     "jaccard": 0.333
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 1,
+     "jaccard": 0.0
     },
     "undeclared_deps/knip": {
      "vibepiler": 0,
@@ -2771,20 +2757,20 @@
      "jaccard": null
     },
     "unused_deps/depcheck": {
-     "vibepiler": 3,
+     "vibepiler": 0,
      "tool": 2,
-     "both": 1,
-     "vibepiler_only": 2,
-     "tool_only": 1,
-     "jaccard": 0.25
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 2,
+     "jaccard": 0.0
     },
     "unused_deps_all_manifests/depcheck": {
-     "vibepiler": 3,
+     "vibepiler": 0,
      "tool": 2,
-     "both": 1,
-     "vibepiler_only": 2,
-     "tool_only": 1,
-     "jaccard": 0.25
+     "both": 0,
+     "vibepiler_only": 0,
+     "tool_only": 2,
+     "jaccard": 0.0
     },
     "undeclared_deps/depcheck": {
      "vibepiler": 0,
@@ -2898,27 +2884,27 @@
     "cyclomatic": {
      "vibepiler_functions": 692,
      "matched": 690,
-     "exact": 598,
-     "exact_pct": 86.7,
-     "within1_pct": 95.5,
-     "mean_diff": 0.13,
-     "pearson": 0.938,
+     "exact": 622,
+     "exact_pct": 90.1,
+     "within1_pct": 97.8,
+     "mean_diff": 0.02,
+     "pearson": 0.974,
      "tool_functions": 1088,
      "flags": {
-      "vibepiler": 15,
+      "vibepiler": 13,
       "tool": 14,
       "both": 13,
-      "vibepiler_only": 2,
+      "vibepiler_only": 0,
       "tool_only": 1,
-      "jaccard": 0.812
+      "jaccard": 0.929
      },
      "flags_on_matched": {
-      "vibepiler": 15,
+      "vibepiler": 13,
       "tool": 13,
       "both": 13,
-      "vibepiler_only": 2,
+      "vibepiler_only": 0,
       "tool_only": 0,
-      "jaccard": 0.867
+      "jaccard": 1.0
      }
     },
     "cognitive": {
@@ -2951,14 +2937,13 @@
    "eslint_parse_failures": [],
    "kinds": {
     "import-cycle": 1,
-    "unused-dependency": 3,
-    "high-complexity": 15,
+    "high-complexity": 13,
     "high-cognitive-complexity": 13,
     "dead-symbol": 45,
     "duplicate-function": 28,
     "dead-store": 6,
     "bloated-module": 10,
-    "unimplemented-interface": 3,
+    "unimplemented-interface": 1,
     "pass-through-wrapper": 1,
     "unused-attribute": 1,
     "stub-function": 4,
@@ -2966,28 +2951,25 @@
     "long-function": 24,
     "unused-import": 5,
     "near-duplicate-function": 6,
-    "unused-export": 3,
-    "unreachable-symbol": 6,
-    "unreachable-module": 3
+    "unused-export": 1,
+    "unreachable-module": 1
    },
    "kinds_O1": {
     "import-cycle": 1,
-    "unused-dependency": 3,
-    "bloated-module": 10,
-    "high-complexity": 15,
+    "bloated-module": 6,
+    "high-complexity": 13,
     "high-cognitive-complexity": 13,
     "dead-symbol": 45,
     "dead-store": 6,
-    "unimplemented-interface": 3,
+    "unimplemented-interface": 1,
     "pass-through-wrapper": 1,
     "unused-attribute": 1,
     "stub-function": 4,
     "too-many-params": 2,
     "long-function": 24,
     "unused-import": 5,
-    "unused-export": 3,
-    "unreachable-symbol": 6,
-    "unreachable-module": 3
+    "unused-export": 1,
+    "unreachable-module": 1
    }
   }
  },
@@ -3019,43 +3001,37 @@
  },
  "samples": {
   "dead_vibepiler_only": {
-   "pool": 173,
+   "pool": 7,
    "picked": [
     [
      "excalidraw",
      "export",
-     "packages/utils/geometry/shape.ts",
-     "getPolygonShape"
-    ],
-    [
-     "release-it",
-     "file",
-     "bin/release-it.js",
-     ""
+     "packages/excalidraw/element/typeChecks.ts",
+     "isBounds"
     ],
     [
      "scuttlepay",
      "export",
-     "packages/shared/src/errors.ts",
-     "isScuttlePayError"
+     "packages/shared/src/types.ts",
+     "Transaction"
     ],
     [
-     "tower-of-time",
+     "scuttlepay",
      "export",
-     "src/prefabs/Player.ts",
-     "Player"
+     "packages/shared/src/types.ts",
+     "WalletBalance"
     ],
     [
-     "zustand",
-     "file",
-     "src/react/shallow.ts",
-     ""
+     "scuttlepay",
+     "export",
+     "packages/shared/src/types.ts",
+     "ProductVariant"
     ],
     [
-     "excalidraw",
-     "file",
-     "scripts/woff2/woff2-esbuild-plugins.js",
-     ""
+     "scuttlepay",
+     "export",
+     "packages/shared/src/schemas.ts",
+     "TransactionListParams"
     ],
     [
      "scuttlepay",
@@ -3064,105 +3040,63 @@
      "ProductSearchParams"
     ],
     [
-     "tower-of-time",
-     "export",
-     "src/prefabs/PlayerMenu.ts",
-     "MenuItemData"
-    ],
-    [
-     "zustand",
-     "export",
-     "src/react.ts",
-     "create"
-    ],
-    [
-     "excalidraw",
-     "export",
-     "packages/excalidraw/data/library.ts",
-     "parseLibraryTokensFromUrl"
-    ],
-    [
      "scuttlepay",
      "export",
-     "packages/shared/src/errors.ts",
-     "ScuttlePayError"
-    ],
-    [
-     "tower-of-time",
-     "export",
-     "src/prefabs/PlayerMenu.ts",
-     "PlayerMenu"
-    ],
-    [
-     "zustand",
-     "file",
-     "src/vanilla/shallow.ts",
-     ""
-    ],
-    [
-     "excalidraw",
-     "export",
-     "packages/math/segment.ts",
-     "lineSegmentRotate"
-    ],
-    [
-     "scuttlepay",
-     "export",
-     "packages/shared/src/types.ts",
-     "ProductSearchResult"
+     "packages/shared/src/schemas.ts",
+     "ShippingAddress"
     ]
    ]
   },
   "dead_knip_only": {
-   "pool": 175,
+   "pool": 172,
    "picked": [
     [
      "excalidraw",
      "export",
-     "packages/excalidraw/tests/helpers/colorize.ts",
-     "red"
+     "packages/excalidraw/components/RadioGroup.tsx",
+     "RadioGroupChoice"
     ],
     [
      "scuttlepay",
      "export",
-     "src/components/ui/dialog.tsx",
-     "DialogFooter"
+     "src/server/services/spending.service.ts",
+     "getDailySpent"
     ],
     [
      "taxonomy",
      "export",
-     "components/ui/dropdown-menu.tsx",
-     "DropdownMenuRadioItem"
+     "components/ui/use-toast.ts",
+     "reducer"
     ],
     [
      "tower-of-time",
-     "export",
-     "src/utils/GlobalSoundManager.ts",
-     "GlobalSoundManager"
+     "file",
+     "vite/config.prod.mjs",
+     ""
     ],
     [
      "zustand",
-     "file",
-     "examples/demo/src/components/Details.jsx",
-     ""
+     "export",
+     "src/traditional.ts",
+     "UseBoundStoreWithEqualityFn"
     ],
     [
      "excalidraw",
      "export",
-     "packages/excalidraw/components/Dialog.tsx",
-     "DialogSize"
+     "packages/excalidraw/element/bounds.ts",
+     "getArrowheadSize"
     ],
     [
      "scuttlepay",
      "export",
-     "src/components/ui/table.tsx",
-     "TableFooter"
+     "src/components/ui/grid-cross.tsx",
+     "GridCrossPosition"
     ],
     [
      "taxonomy",
      "export",
-     "components/ui/alert-dialog.tsx",
-     "AlertDialogTrigger"
+     "components/ui/toast.tsx",
+     "ToastAction"
     ],
     [
      "tower-of-time",
@@ -3172,15 +3106,15 @@
     ],
     [
      "zustand",
-     "file",
-     "examples/starter/vite.config.ts",
-     ""
+     "export",
+     "src/middleware.ts",
+     "PersistStorage"
     ],
     [
      "excalidraw",
      "export",
-     "packages/excalidraw/element/index.ts",
-     "newArrowElement"
+     "excalidraw-app/app_constants.ts",
+     "COOKIES"
     ],
     [
      "scuttlepay",
@@ -3191,90 +3125,29 @@
     [
      "taxonomy",
      "export",
-     "components/ui/toast.tsx",
-     "ToastAction"
+     "components/sidebar-nav.tsx",
+     "DocsSidebarNavItems"
+    ],
+    [
+     "tower-of-time",
+     "export",
+     "src/utils/GlobalSoundManager.ts",
+     "GlobalSoundManager"
     ],
     [
      "zustand",
      "export",
-     "src/middleware.ts",
-     "StateStorage"
-    ],
-    [
-     "excalidraw",
-     "export",
-     "packages/excalidraw/actions/index.ts",
-     "actionResetZoom"
+     "src/traditional.ts",
+     "useStoreWithEqualityFn"
     ]
    ]
   },
   "deps_vibepiler_only": {
-   "pool": 14,
-   "picked": [
-    [
-     "excalidraw",
-     "unused",
-     "package.json",
-     "@excalidraw/prettier-config"
-    ],
-    [
-     "release-it",
-     "unused",
-     "package.json",
-     "installed-check"
-    ],
-    [
-     "taxonomy",
-     "unused",
-     "package.json",
-     "nodemailer"
-    ],
-    [
-     "tower-of-time",
-     "unused",
-     "package.json",
-     "terser"
-    ],
-    [
-     "zustand",
-     "unused",
-     "package.json",
-     "json"
-    ],
-    [
-     "excalidraw",
-     "unused",
-     "examples/with-nextjs/package.json",
-     "react"
-    ],
-    [
-     "taxonomy",
-     "unused",
-     "package.json",
-     "prop-types"
-    ],
-    [
-     "tower-of-time",
-     "unused",
-     "package.json",
-     "phaser-asset-pack-hashing"
-    ],
-    [
-     "zustand",
-     "unused",
-     "package.json",
-     "redux"
-    ],
-    [
-     "excalidraw",
-     "unused",
-     "package.json",
-     "@vitest/ui"
-    ]
-   ]
+   "pool": 0,
+   "picked": []
   },
   "deps_tool_only": {
-   "pool": 92,
+   "pool": 111,
    "picked": [
     [
      "excalidraw",
@@ -3292,13 +3165,13 @@
      "scuttlepay",
      "unused",
      "package.json",
-     "prettier-plugin-tailwindcss"
+     "postcss"
     ],
     [
      "taxonomy",
      "unused",
      "package.json",
-     "eslint-plugin-react"
+     "@radix-ui/react-separator"
     ],
     [
      "tower-of-time",
@@ -3308,44 +3181,44 @@
     ],
     [
      "zustand",
-     "unused",
-     "package.json",
-     "eslint-import-resolver-typescript"
+     "undeclared",
+     "",
+     "@react-three/fiber"
     ],
     [
      "excalidraw",
      "unused",
-     "package.json",
-     "@types/socket.io-client"
+     "packages/utils/package.json",
+     "cross-env"
     ],
     [
      "scuttlepay",
      "unused",
-     "package.json",
-     "tailwindcss"
+     "packages/mcp/package.json",
+     "@types/node"
     ],
     [
      "taxonomy",
      "unused",
      "package.json",
-     "@radix-ui/react-switch"
+     "react-day-picker"
     ],
     [
-     "zustand",
-     "undeclared",
-     "",
-     "@react-three/drei"
+     "tower-of-time",
+     "unused",
+     "package.json",
+     "@phaserjs/editor-scripts-base"
     ]
    ]
   },
   "unused_import_vibepiler_only": {
-   "pool": 151,
+   "pool": 66,
    "picked": [
     [
      "excalidraw",
      "import",
-     "packages/excalidraw/element/heading.ts",
-     "LocalPoint"
+     "packages/excalidraw/actions/actionProperties.test.tsx",
+     "React"
     ],
     [
      "scuttlepay",
@@ -3356,50 +3229,50 @@
     [
      "taxonomy",
      "import",
-     "components/ui/command.tsx",
-     "DialogProps"
+     "components/theme-provider.tsx",
+     "React"
     ],
     [
      "zustand",
      "import",
-     "tests/types.test.tsx",
-     "StoreMutatorIdentifier"
+     "src/middleware/redux.ts",
+     "NamedSet"
     ],
     [
      "excalidraw",
      "import",
-     "packages/excalidraw/data/restore.ts",
-     "StrokeRoundness"
-    ],
-    [
-     "scuttlepay",
-     "import",
-     "src/components/ui/bento-grid.tsx",
-     "ComponentPropsWithoutRef"
+     "packages/excalidraw/tests/search.test.tsx",
+     "React"
     ],
     [
      "taxonomy",
      "import",
-     "components/ui/button.tsx",
-     "VariantProps"
-    ],
-    [
-     "zustand",
-     "import",
-     "src/middleware/ssrSafe.ts",
-     "StoreMutatorIdentifier"
+     "components/mode-toggle.tsx",
+     "React"
     ],
     [
      "excalidraw",
      "import",
-     "examples/with-script-in-browser/components/CustomFooter.tsx",
+     "packages/excalidraw/charts.test.ts",
+     "Spreadsheet"
+    ],
+    [
+     "excalidraw",
+     "import",
+     "packages/excalidraw/tests/resize.test.tsx",
      "React"
     ],
     [
-     "scuttlepay",
+     "excalidraw",
      "import",
-     "src/components/ui/animated-list.tsx",
-     "ComponentPropsWithoutRef"
+     "packages/excalidraw/tests/clipboard.test.tsx",
+     "React"
+    ],
+    [
+     "excalidraw",
+     "import",
+     "packages/excalidraw/tests/MermaidToExcalidraw.test.tsx",
+     "React"
     ]
    ]
   }
@@ -4014,6 +3887,435 @@
     ],
     "FP",
     "used in `interface AnimatedListProps extends ComponentPropsWithoutRef<\"div\">`"
+   ]
+  ],
+  "dead_vibepiler_only_0.4.14": [
+   [
+    [
+     "excalidraw",
+     "export",
+     "packages/excalidraw/element/typeChecks.ts",
+     "isBounds"
+    ],
+    "TP",
+    "only caller is debugDrawBounds (visualdebug.ts:96), which nothing calls (its other mentions are commented out): dead through dead code, which knip does not follow"
+   ],
+   [
+    [
+     "scuttlepay",
+     "export",
+     "packages/shared/src/types.ts",
+     "Transaction"
+    ],
+    "TP",
+    "defined at packages/shared/src/types.ts:24; the dashboard declares its own local `type Transaction`; nothing imports the shared one"
+   ],
+   [
+    [
+     "scuttlepay",
+     "export",
+     "packages/shared/src/types.ts",
+     "WalletBalance"
+    ],
+    "TP",
+    "defined at packages/shared/src/types.ts:18, re-exported by `export *` from a private workspace package; nothing imports or uses it"
+   ],
+   [
+    [
+     "scuttlepay",
+     "export",
+     "packages/shared/src/types.ts",
+     "ProductVariant"
+    ],
+    "TP",
+    "defined at packages/shared/src/types.ts:19, referenced nowhere else"
+   ],
+   [
+    [
+     "scuttlepay",
+     "export",
+     "packages/shared/src/schemas.ts",
+     "TransactionListParams"
+    ],
+    "TP",
+    "defined at packages/shared/src/schemas.ts:46, referenced nowhere else"
+   ],
+   [
+    [
+     "scuttlepay",
+     "export",
+     "packages/shared/src/schemas.ts",
+     "ProductSearchParams"
+    ],
+    "TP",
+    "exported type never imported anywhere in the monorepo (knip treats the workspace entry's exports as public API)"
+   ],
+   [
+    [
+     "scuttlepay",
+     "export",
+     "packages/shared/src/schemas.ts",
+     "ShippingAddress"
+    ],
+    "TP",
+    "defined at packages/shared/src/schemas.ts:16, referenced nowhere else"
+   ]
+  ],
+  "dead_knip_only_0.4.14": [
+   [
+    [
+     "excalidraw",
+     "export",
+     "packages/excalidraw/components/RadioGroup.tsx",
+     "RadioGroupChoice"
+    ],
+    "TP",
+    "used only inside RadioGroup.tsx (:11); no file imports it"
+   ],
+   [
+    [
+     "scuttlepay",
+     "export",
+     "src/server/services/spending.service.ts",
+     "getDailySpent"
+    ],
+    "TP",
+    "called only in the same file (:108); no file imports it"
+   ],
+   [
+    [
+     "taxonomy",
+     "export",
+     "components/ui/use-toast.ts",
+     "reducer"
+    ],
+    "TP",
+    "used only in the same file (:132); no file imports it"
+   ],
+   [
+    [
+     "tower-of-time",
+     "file",
+     "vite/config.prod.mjs",
+     ""
+    ],
+    "FP",
+    "loaded by path: `vite build --config vite/config.prod.mjs` (package.json:19-20)"
+   ],
+   [
+    [
+     "zustand",
+     "export",
+     "src/traditional.ts",
+     "UseBoundStoreWithEqualityFn"
+    ],
+    "FP",
+    "public API of the `zustand/traditional` entry (built by build:traditional, exposed via exports ./*)"
+   ],
+   [
+    [
+     "excalidraw",
+     "export",
+     "packages/excalidraw/element/bounds.ts",
+     "getArrowheadSize"
+    ],
+    "TP",
+    "used only in the same file (:633); no file imports it"
+   ],
+   [
+    [
+     "scuttlepay",
+     "export",
+     "src/components/ui/grid-cross.tsx",
+     "GridCrossPosition"
+    ],
+    "TP",
+    "used only inside grid-cross.tsx; no file imports it"
+   ],
+   [
+    [
+     "taxonomy",
+     "export",
+     "components/ui/toast.tsx",
+     "ToastAction"
+    ],
+    "TP",
+    "export-list pattern; only referenced in-file (`typeof ToastAction`)"
+   ],
+   [
+    [
+     "tower-of-time",
+     "export",
+     "src/components/InputManager.ts",
+     "InputMapping"
+    ],
+    "TP",
+    "used only inside its own file"
+   ],
+   [
+    [
+     "zustand",
+     "export",
+     "src/middleware.ts",
+     "PersistStorage"
+    ],
+    "FP",
+    "public type re-exported by the `zustand/middleware` entry (src/middleware.ts:14)"
+   ],
+   [
+    [
+     "excalidraw",
+     "export",
+     "excalidraw-app/app_constants.ts",
+     "COOKIES"
+    ],
+    "TP",
+    "used only in the same file (:58); no file imports it"
+   ],
+   [
+    [
+     "scuttlepay",
+     "export",
+     "src/server/services/spending.service.ts",
+     "SpendingDenialCode"
+    ],
+    "TP",
+    "used only inside its own file"
+   ],
+   [
+    [
+     "taxonomy",
+     "export",
+     "components/sidebar-nav.tsx",
+     "DocsSidebarNavItems"
+    ],
+    "TP",
+    "used only in the same file (:24); no file imports it"
+   ],
+   [
+    [
+     "tower-of-time",
+     "export",
+     "src/utils/GlobalSoundManager.ts",
+     "GlobalSoundManager"
+    ],
+    "TP",
+    "the named export is never imported (every importer uses the default export); low value"
+   ],
+   [
+    [
+     "zustand",
+     "export",
+     "src/traditional.ts",
+     "useStoreWithEqualityFn"
+    ],
+    "FP",
+    "public API of the documented `zustand/traditional` entry (docs/reference/index.md:20)"
+   ]
+  ],
+  "deps_vibepiler_only_0.4.14": [],
+  "deps_tool_only_0.4.14": [
+   [
+    [
+     "excalidraw",
+     "undeclared",
+     "",
+     "@excalidraw/prettier-config"
+    ],
+    "FP",
+    "depcheck: referenced by excalidraw-app/package.json `prettier` field, declared at the yarn-workspaces root"
+   ],
+   [
+    [
+     "release-it",
+     "unused",
+     "package.json",
+     "typescript"
+    ],
+    "unclear",
+    "depcheck: no direct use; plausibly the peer that typescript-eslint/knip need"
+   ],
+   [
+    [
+     "scuttlepay",
+     "unused",
+     "package.json",
+     "postcss"
+    ],
+    "TP",
+    "no code or config imports postcss; @tailwindcss/postcss brings its own (borderline: tailwind docs suggest installing it)"
+   ],
+   [
+    [
+     "taxonomy",
+     "unused",
+     "package.json",
+     "@radix-ui/react-separator"
+    ],
+    "TP",
+    "only imported by components/ui/separator.tsx, which nothing imports"
+   ],
+   [
+    [
+     "tower-of-time",
+     "unused",
+     "package.json",
+     "typescript"
+    ],
+    "FP",
+    "depcheck: the repo has tsconfig.json; typescript is the type checker"
+   ],
+   [
+    [
+     "zustand",
+     "undeclared",
+     "",
+     "@react-three/fiber"
+    ],
+    "FP",
+    "declared by examples/demo/package.json:18, the nearest manifest"
+   ],
+   [
+    [
+     "excalidraw",
+     "unused",
+     "packages/utils/package.json",
+     "cross-env"
+    ],
+    "TP",
+    "no script or code in packages/utils uses it"
+   ],
+   [
+    [
+     "scuttlepay",
+     "unused",
+     "packages/mcp/package.json",
+     "@types/node"
+    ],
+    "FP",
+    "packages/mcp builds with tsc and uses Node globals (src/config.ts:2)"
+   ],
+   [
+    [
+     "taxonomy",
+     "unused",
+     "package.json",
+     "react-day-picker"
+    ],
+    "TP",
+    "only imported by components/ui/calendar.tsx, which nothing imports"
+   ],
+   [
+    [
+     "tower-of-time",
+     "unused",
+     "package.json",
+     "@phaserjs/editor-scripts-base"
+    ],
+    "FP",
+    "named by phasereditor2d.config.json:4 (`scripts`)"
+   ]
+  ],
+  "unused_import_vibepiler_only_0.4.14": [
+   [
+    [
+     "excalidraw",
+     "import",
+     "packages/excalidraw/actions/actionProperties.test.tsx",
+     "React"
+    ],
+    "TP",
+    "only mention is the import; tsconfig.json:19 jsx react-jsx (automatic runtime)"
+   ],
+   [
+    [
+     "scuttlepay",
+     "import",
+     "drizzle.config.ts",
+     "Config"
+    ],
+    "FP",
+    "used in `satisfies Config`"
+   ],
+   [
+    [
+     "taxonomy",
+     "import",
+     "components/theme-provider.tsx",
+     "React"
+    ],
+    "TP",
+    "only mention is the import; Next uses the automatic JSX runtime"
+   ],
+   [
+    [
+     "zustand",
+     "import",
+     "src/middleware/redux.ts",
+     "NamedSet"
+    ],
+    "FP",
+    "used in a type assertion `(set as NamedSet<S>)` at src/middleware/redux.ts:43"
+   ],
+   [
+    [
+     "excalidraw",
+     "import",
+     "packages/excalidraw/tests/search.test.tsx",
+     "React"
+    ],
+    "TP",
+    "only mention is the import; automatic JSX runtime"
+   ],
+   [
+    [
+     "taxonomy",
+     "import",
+     "components/mode-toggle.tsx",
+     "React"
+    ],
+    "TP",
+    "only mention is the import; Next uses the automatic JSX runtime"
+   ],
+   [
+    [
+     "excalidraw",
+     "import",
+     "packages/excalidraw/charts.test.ts",
+     "Spreadsheet"
+    ],
+    "FP",
+    "used as a type in `spreadsheet: Spreadsheet` at charts.test.ts:47"
+   ],
+   [
+    [
+     "excalidraw",
+     "import",
+     "packages/excalidraw/tests/resize.test.tsx",
+     "React"
+    ],
+    "TP",
+    "only mention is the import; automatic JSX runtime"
+   ],
+   [
+    [
+     "excalidraw",
+     "import",
+     "packages/excalidraw/tests/clipboard.test.tsx",
+     "React"
+    ],
+    "TP",
+    "only mention is the import; automatic JSX runtime"
+   ],
+   [
+    [
+     "excalidraw",
+     "import",
+     "packages/excalidraw/tests/MermaidToExcalidraw.test.tsx",
+     "React"
+    ],
+    "TP",
+    "only mention is the import; automatic JSX runtime"
    ]
   ]
  }
