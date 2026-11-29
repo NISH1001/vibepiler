@@ -256,6 +256,12 @@ def workflow_files(root: Path) -> tuple[str, ...]:
     return tuple(_script_files(root, "", commands))
 
 
+def _framework_folders(root: Path, d: str) -> list[list[str]]:
+    """Folders a framework loads by path: a Docusaurus site's swizzled theme components."""
+    docusaurus = any((root / d / f"docusaurus.config.{ext}").is_file() for ext in ("js", "ts", "mjs", "cjs"))
+    return [[posixpath.join(d, "src/theme")]] if docusaurus else []
+
+
 def project_entries(root: Path) -> list[tuple[str, list[str], bool]]:
     """(entry kind, candidate module paths without extension, whether each candidate is a folder prefix).
     The first candidate that names a module of ours is the one; a prefix marks every module under it."""
@@ -265,7 +271,6 @@ def project_entries(root: Path) -> list[tuple[str, list[str], bool]]:
             out += [("package_entry", cands, False) for cands in pkg.entries]
             out += [("package_entry", folders, True) for folders in pkg.subpaths]
         out += [("package_script", cands, False) for cands in pkg.runs]
-        if any((root / pkg.dir / f"docusaurus.config.{ext}").is_file() for ext in ("js", "ts", "mjs", "cjs")):
-            out.append(("package_entry", [posixpath.join(pkg.dir, "src/theme")], True))  # Docusaurus loads swizzled theme components by path
+        out += [("package_entry", folders, True) for folders in _framework_folders(root, pkg.dir)]
     out += [("ci_script", [posixpath.splitext(f)[0]], False) for f in workflow_files(root)]
     return out
