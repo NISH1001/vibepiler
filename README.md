@@ -390,19 +390,19 @@ Every finding also carries an `action`, delete, fold or simplify, and the **elim
 
 ### Bootstrapped on itself
 
-The first thing it was run on was vibepiler. Nine rounds of the loop, each measured with `--baseline` by the vibepiler of its day:
+The first thing it was run on was vibepiler. Eleven rounds of the loop, each measured with `--baseline` by the vibepiler of its day:
 
-![Bloat and tangle over the ten bootstrap rounds, and the removable lines per round](https://raw.githubusercontent.com/NISH1001/vibepiler/main/docs/img/bootstrap.png)
+![Bloat and tangle over the eleven bootstrap rounds, and the removable lines per round](https://raw.githubusercontent.com/NISH1001/vibepiler/main/docs/img/bootstrap.png)
 
 *Left: bloat and tangle, two unitless shares on one axis. Right: the lines the analysis could show removable. Vector versions for papers: [`docs/img/bootstrap.svg`](https://github.com/NISH1001/vibepiler/blob/main/docs/img/bootstrap.svg), [`docs/img/bootstrap.pdf`](https://github.com/NISH1001/vibepiler/blob/main/docs/img/bootstrap.pdf); regenerate with `uv run scripts/bootstrap_figure.py` (the script declares matplotlib itself, PEP 723).*
 
-| | start | round 1 | round 2 | round 3 | round 4 | round 5 | round 6 | round 7 | round 8 | round 9 | round 10 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| removable lines shown by analysis | 71 | 34 | 41 | 31 | 18 | 18 | 18 | 22 | 38 | 46 | 30 |
-| tangle (cognitive from round 7) | 0.30 | 0.31 | 0.27 | 0.26 | 0.25 | 0.23 | 0.23 | 0.20 | 0.23 | 0.23 | 0.22 |
-| bloat | 31% | 31% | 28% | 26% | 25% | 23% | 23% | 20% | 24% | 23% | 22% |
-| live | | | | | | 100% (3362 of 3362) | 100% (3536 of 3536) | 100% (3912 of 3912) | 100% (4184 of 4184) | 100% (4604 of 4604) | 100% (4807 of 4807) |
-| most tangled function | `BloatScorePass.run` 100 | same | `AbstractionPass.run` 57 | `read_manifests` 43 | `BloatPass._dependencies` 36 | same, 37 | `_Extractor.visit` (JS) 35 | `BloatPass._exceptions`, cognitive 45 | `embed_texts`, cognitive 47 | `BloatScorePass._report`, cognitive 36 | same |
+| | start | round 1 | round 2 | round 3 | round 4 | round 5 | round 6 | round 7 | round 8 | round 9 | round 10 | round 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| removable lines shown by analysis | 71 | 34 | 41 | 31 | 18 | 18 | 18 | 22 | 38 | 46 | 30 | 32 |
+| tangle (cognitive from round 7) | 0.30 | 0.31 | 0.27 | 0.26 | 0.25 | 0.23 | 0.23 | 0.20 | 0.23 | 0.23 | 0.22 | 0.22 |
+| bloat | 31% | 31% | 28% | 26% | 25% | 23% | 23% | 20% | 24% | 23% | 22% | 22% |
+| live | | | | | | 100% (3362 of 3362) | 100% (3536 of 3536) | 100% (3912 of 3912) | 100% (4184 of 4184) | 100% (4604 of 4604) | 100% (4807 of 4807) | 100% (4909 of 4909) |
+| most tangled function | `BloatScorePass.run` 100 | same | `AbstractionPass.run` 57 | `read_manifests` 43 | `BloatPass._dependencies` 36 | same, 37 | `_Extractor.visit` (JS) 35 | `BloatPass._exceptions`, cognitive 45 | `embed_texts`, cognitive 47 | `BloatScorePass._report`, cognitive 36 | same | same |
 
 Round one was waste: five dead helpers in the tree-sitter wrapper left over from the first implementation, a constant nothing read, unused imports, the `extract` method every language adapter had copied, and two copies of the "does this class inherit from a framework" check. Rounds two and three were tangle: the tool's own scoring pass, at cyclomatic complexity 100, became five stages; the markdown emitter became one function per section; the CLI's printing moved into a terminal backend, which is what the mixed-responsibilities finding on `cli.py` meant; the abstraction and entry-point passes were split the same way.
 
@@ -421,6 +421,8 @@ Round eight came after four feature releases (semantic search at scale, logging,
 Round nine came after the typed linker (v0.4.8), whose own new branches had made the Python visitor the most tangled function again (cognitive 48). At -O2 it started at bloat 10.6%, tangle 10.2%, 17 functions over cognitive 30; the nine worst were split into named steps: both language visitors became dispatch tables keyed on the node type, `embed_texts` became read the cache, embed what is missing with checkpoints, normalise; the exception, dependency and member-lookup code each lost a nested loop to a named helper; the linker's two scope walkers became one. Every step was checked against `main` on the 14 evaluation repos, every finding and the link statistics; nothing moved. At -O2 bloat went to 8.6%, tangle to 8.1%, and 9 functions are left over 30 (worst 36, was 48). At -O3, bloat went from 24.0% to 23.0%. The self-run also found a bug in the tool, fixed test-first: three of its eight "same job, different code" pairs were a function and the function it calls (`Compiler.run` and `_run`), which read alike because one is the other's body; those pairs are now left out, and the lines the semantic tier claims went from 147 to 75.
 
 Round ten came after the Python gap fixes (v0.4.10) and the JS/TS linker, and worked waste, which had risen three rounds running (22, 38, 46, then 56 lines at its start). Most of it was single-use helpers, and most of those were the named steps earlier rounds had split out of tangled functions: every tangle round was charging itself waste. That is a rule bug, fixed test-first: a helper called once is still indirection, unless folding it back (with the caller's other single-use helpers) would take the caller over the cognitive limit, since its decisions would move into the caller; a helper that decides nothing never qualifies. On the 14 evaluation repos that drops single-use-helper findings from 204 to 166 and adds none; nothing else changes beyond the per-module summaries that count them. The code part: `is_benchmark_file` and the clamp behind `_resolution` were folded into their one caller, and the two extractors' copies of `text` became one. Removable lines went from 56 to 30, 20 of those 26 from the rule. At -O3 bloat went from 22.8% to 22.1%, at -O2 from 8.6% to 8.3%. The rest of the list was kept on purpose: a named condition in a long `or` chain (`_implements`, `_only_handler`), a concept with a name (`_match`, `_slug`, `files_of`), a public function (`get_embedder`), a loguru sink that holds state (`PassLog`).
+
+Round eleven came with the JS/TS gap fixes 5–10 and worked off the branch's own new code, which the self-run caught before merge: findings had gone from 293 to 302 and bloat from 22.1% to 22.3%. A new `_strings` helper nearly repeated the one in `js_project` (83%) and became one `json.dumps` and a word pattern; reading tool configs swallowed an `OSError` and now reads through a helper that returns no text; and six functions over the limits were split into named steps (the TypeScript `declare module` visitor at cognitive 26, the call visitor at 25, the dependency reader at 23, the extractor's `finish`, `project_entries`, and the dependency check, which ended lower than before the branch, cognitive 21 to 17). Every step was checked against the six JS evaluation repos; nothing moved. Findings went to 292, one fewer than `main`; bloat to 22.2%, about 190 lines of features at the cost of three hundredths of a point; removable lines from 30 to 32, two small named steps kept on purpose (`_binds`, `_mentions`).
 
 What is left is honest: 77 functions over the cognitive limit, most of them tree-walkers that are long because the grammar is, and about 1,000 lines alive only by name with 64% of call sites linked (it was about 1,170 at 58% before the typed linker).
 

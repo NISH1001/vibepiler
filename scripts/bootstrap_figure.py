@@ -2,7 +2,7 @@
 # requires-python = ">=3.12"
 # dependencies = ["matplotlib>=3.8"]
 # ///
-"""The bootstrap figure for the README and for papers: bloat and tangle over the ten rounds, and the removable lines.
+"""The bootstrap figure for the README and for papers: bloat and tangle over the eleven rounds, and the removable lines.
 
 Run:  uv run scripts/bootstrap_figure.py   (the block above declares matplotlib; uv installs it for this run only)
 Writes docs/img/bootstrap.{svg,pdf,png}. Colour-blind safe (validated adjacent pairs), hatched bars, vector output.
@@ -15,10 +15,10 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-ROUNDS = ["start", "r1\ndelete", "r2\nsplit", "r3\nsplit", "r4\nfold", "r5\nlive", "r6\nsplit", "r7\nmetrics", "r8\nfixes", "r9\nsplit", "r10\nfold"]
-BLOAT = [0.31, 0.31, 0.28, 0.26, 0.25, 0.23, 0.23, 0.20, 0.24, 0.23, 0.22]  # two decimals throughout, as each round was recorded
-TANGLE = [0.30, 0.31, 0.27, 0.26, 0.25, 0.23, 0.23, 0.20, 0.23, 0.23, 0.22]
-WASTE_LINES = [71, 34, 41, 31, 18, 18, 18, 22, 38, 46, 30]
+ROUNDS = ["start", "r1\ndelete", "r2\nsplit", "r3\nsplit", "r4\nfold", "r5\nlive", "r6\nsplit", "r7\nmetrics", "r8\nfixes", "r9\nsplit", "r10\nfold", "r11\nsplit"]
+BLOAT = [0.31, 0.31, 0.28, 0.26, 0.25, 0.23, 0.23, 0.20, 0.24, 0.23, 0.22, 0.22]  # two decimals throughout, as each round was recorded
+TANGLE = [0.30, 0.31, 0.27, 0.26, 0.25, 0.23, 0.23, 0.20, 0.23, 0.23, 0.22, 0.22]
+WASTE_LINES = [71, 34, 41, 31, 18, 18, 18, 22, 38, 46, 30, 32]
 COGNITIVE_FROM = 7  # from round 7 (v0.4.0) tangle reads cognitive complexity, not cyclomatic: a new ruler, not a jump
 
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"  # categorical slots 1, 2, 3 of the reference palette
@@ -31,7 +31,7 @@ def main() -> None:
         "axes.spines.top": False, "axes.spines.right": False, "svg.fonttype": "none", "pdf.fonttype": 42,
     })
 
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11.6, 3.1), dpi=300, gridspec_kw={"wspace": 0.30, "width_ratios": [1.2, 1]})
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(12.6, 3.1), dpi=300, gridspec_kw={"wspace": 0.26, "width_ratios": [1.15, 1.1]})
     fig.patch.set_facecolor("white")
     x = range(len(ROUNDS))
 
@@ -87,6 +87,8 @@ def main() -> None:
              "exposed and removed no code. Round 9 (v0.4.9, after the typed linker) split the nine most tangled functions\n"
              "and fixed the semantic tier's caller/callee pairs. Round 10 (after the JS/TS linker) worked waste: 20 of its 26 lines\n"
              "are a rule fix (a helper that keeps its caller under the cognitive limit is a split, not indirection), 6 are code.\n"
+             "Round 11 (JS/TS gaps 5–10) worked off the branch's own new code: a near-duplicate, a swallowed error, six functions\n"
+             "over the limits; 302 findings to 292, bloat 22.3% to 22.2%, removable lines 32 (two new named steps).\n"
              "Tangle is the share-weighted noisy OR of per-function terms; bloat = 1 − (1 − waste)(1 − tangle).\n"
              "Measured at -O3 by each round's own vibepiler, 54–64% of call sites linked.", fontsize=7, color=INK2, va="top")
 
