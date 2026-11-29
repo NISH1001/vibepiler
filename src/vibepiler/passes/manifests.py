@@ -185,51 +185,45 @@ def _read_requirements(root: Path) -> list[Manifest]:
 _DEPENDENCY_FIELDS = ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies", "name", "version", "description")
 _CONFIG_STRING = re.compile(r"""["'`](@?[\w.-]+(?:/[\w.-]+)*)["'`]""")
 _WORD = re.compile(r"[@\w./:-]+")
+_TOOL_CONFIG = re.compile(r"\.config\.|^\..*rc")  # vite.config.ts, .eslintrc.json, .babelrc: a tool's settings
 
 
-def _strings(value) -> list[str]:  # noqa: ANN001 - any JSON value
-    if isinstance(value, str):
-        return [value]
-    if isinstance(value, dict):
-        return [s for k, v in value.items() for s in [k, *_strings(v)]]
-    if isinstance(value, list):
-        return [s for v in value for s in _strings(v)]
-    return []
+def _text(path: Path) -> str:
+    """A file's text, "" when it cannot be read (it is only searched for names)."""
+    try:
+        return path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
 
 
-def _installed_peers(folder: Path, root: Path, name: str) -> tuple[str, ...]:
+def _peers(folder: Path, root: Path, name: str) -> tuple[str, ...]:
+    """What `name` needs installed beside it: its installed package.json says, else a table of common ones."""
     for base in dict.fromkeys((folder, root)):
-        try:
-            data = json.loads((base / "node_modules" / name / "package.json").read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-        return tuple(data.get("peerDependencies", {}) or {})
-    return ()
+        if text := _text(base / "node_modules" / name / "package.json"):
+            try:
+                data = json.loads(text)
+            except ValueError:
+                return ()  # a broken install says nothing
+            return tuple(data.get("peerDependencies", {}) or {}) if isinstance(data, dict) else ()
+    return JS_KNOWN_PEERS.get(name, ())
+
+
+def _mentions(data: dict, folder: Path) -> set[str]:
+    """Words in package.json beyond its dependency lists (fields, script commands), and strings in tool configs."""
+    words = {w for key, value in data.items() if key not in _DEPENDENCY_FIELDS for w in _WORD.findall(json.dumps(value))}
+    return words | {w for f in folder.iterdir() if _TOOL_CONFIG.search(f.name) and f.is_file() for w in _CONFIG_STRING.findall(_text(f))}
 
 
 def _implied(data: dict, folder: Path, root: Path, declared: set[str]) -> set[str]:
     """Declared packages the project uses without importing them: named by a package.json field (`"prettier":
     "@acme/prettier-config"`), run as a command by a script (`installed-check -v`), named by a string in a tool config
-    (`minify: 'terser'`), or a peer dependency of another declared package (from node_modules, else a known table)."""
-    mentioned: set[str] = set()
-    for key, value in data.items():
-        if key not in _DEPENDENCY_FIELDS:
-            for text in _strings(value):
-                mentioned.update(_WORD.findall(text))
-    for cfg in folder.iterdir() if folder.is_dir() else ():
-        if cfg.is_file() and (".config." in cfg.name or cfg.name.startswith(".") and "rc" in cfg.name):
-            try:
-                mentioned.update(_CONFIG_STRING.findall(cfg.read_text(encoding="utf-8", errors="replace")))
-            except OSError:
-                pass
-    out = {n for n in declared if n in mentioned or any(w.startswith(n + "/") for w in mentioned)}
-    for n in declared:
-        out.update(JS_KNOWN_PEERS.get(n, ()))
-        out.update(_installed_peers(folder, root, n))
-    return out & declared
+    (`minify: 'terser'`), or a peer dependency of another declared package."""
+    mentioned = _mentions(data, folder)
+    named = {n for n in declared if n in mentioned or any(w.startswith(n + "/") for w in mentioned)}
+    return (named | {p for n in declared for p in _peers(folder, root, n)}) & declared
 
 
-def _read_package_json(root: Path, project_root: Path | None = None) -> Manifest | None:
+def _read_package_json(root: Path, project_root: Path) -> Manifest | None:
     pkg = root / "package.json"
     if not pkg.is_file():
         return None
@@ -237,14 +231,15 @@ def _read_package_json(root: Path, project_root: Path | None = None) -> Manifest
         data = json.loads(pkg.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, OSError):
         data = {}
+    if not isinstance(data, dict):
+        data = {}
     m = Manifest(file="package.json", language="javascript")
     for name, spec in (data.get("dependencies", {}) or {}).items():
         m.dependencies[name] = str(spec)
     for key in ("devDependencies", "peerDependencies", "optionalDependencies"):
         for name, spec in (data.get(key, {}) or {}).items():
             m.dev_dependencies[name] = str(spec)
-    if isinstance(data, dict):
-        m.implied = _implied(data, root, project_root or root, set(m.dependencies) | set(m.dev_dependencies))
+    m.implied = _implied(data, root, project_root, set(m.dependencies) | set(m.dev_dependencies))
     return m if m.dependencies or m.dev_dependencies else None
 
 

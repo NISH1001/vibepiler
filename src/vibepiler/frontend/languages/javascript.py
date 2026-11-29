@@ -70,6 +70,7 @@ _DECL_NAME_PARENTS = {
 }
 _UNWRAP = {"non_null_expression", "parenthesized_expression", "as_expression", "satisfies_expression", "type_assertion"}
 _DECLARATION_WRAPPERS = frozenset({"export_statement", "variable_declarator", "lexical_declaration", "variable_declaration", "public_field_definition", "field_definition", "assignment_expression", "expression_statement"})
+_AUGMENTABLE = frozenset({"interface_declaration", "class_declaration", "type_alias_declaration", "enum_declaration"})
 _VALUE_PARENTS = frozenset({"variable_declarator", "required_parameter", "optional_parameter"})
 _DEFAULT_PARENTS = frozenset({"assignment_pattern", "object_assignment_pattern"})
 _TYPE_CONTEXT = {"type_annotation", "type_arguments", "generic_type", "union_type", "intersection_type", "array_type", "object_type", "type_predicate", "asserts", "lookup_type", "index_type_query", "conditional_type", "tuple_type", "readonly_type", "typeof_type", "type_query"}
@@ -314,6 +315,16 @@ class TypeScriptSpec(JavaScriptSpec):
         return typed, slots
 
 
+def _binds(node: Node, parent: Node) -> bool:
+    """Is this identifier a name being bound (declared, assigned, exported) rather than read?"""
+    pt = parent.type
+    if pt in _DECL_NAME_PARENTS:  # `const a = b`, `(t = PRECISION)`, `{ t = PRECISION }`: b and PRECISION are reads
+        return not (pt in _VALUE_PARENTS and parent.child_by_field_name("value") == node or pt in _DEFAULT_PARENTS and parent.child_by_field_name("right") == node)
+    if pt in ("assignment_expression", "augmented_assignment_expression", "for_in_statement"):
+        return parent.child_by_field_name("left") == node
+    return pt in ("update_expression", "export_statement")
+
+
 def _walk_within_function(root: Node, function_types: frozenset[str]):
     """The function's own code: an inline callback (`onClick={() => ...}`) is part of it, a named nested function is not."""
     stack = list(reversed(root.children))
@@ -475,18 +486,22 @@ class _Extractor(DecoratorWalk):
         spec = self.string_value(name)
         body = node.child_by_field_name("body") if node.type == "module" else next((c for c in node.named_children if c.type == "statement_block"), None)
         for c in body.named_children if body is not None else []:
-            decl = c.child_by_field_name("declaration") if c.type == "export_statement" else c
-            target = decl.child_by_field_name("name") if decl is not None and decl.type in ("interface_declaration", "class_declaration", "type_alias_declaration", "enum_declaration") else None
-            if target is None:
-                self.visit(c, scope, class_scope)
-                continue
-            augmented, line = self.text(target), self.line(c)
-            if spec:
-                self.facts.imports.append(ImportDef(module=spec, name=augmented, alias=augmented, line=line, kind="member", scope=scope, type_only=True))
-                self.facts.refs.append(RefSite(chain=(augmented,), line=line, scope=scope, context="type"))
-            for part in decl.named_children:
-                if part != target:
-                    self.visit(part, scope, None)
+            self._augment(c, spec, scope, class_scope)
+
+    def _augment(self, stmt: Node, spec: str | None, scope: str | None, class_scope: str | None) -> None:
+        """One statement of a `declare module` / `declare global` block: a type declaration augments its name."""
+        decl = stmt.child_by_field_name("declaration") if stmt.type == "export_statement" else stmt
+        target = decl.child_by_field_name("name") if decl is not None and decl.type in _AUGMENTABLE else None
+        if target is None:
+            self.visit(stmt, scope, class_scope)
+            return
+        augmented, line = self.text(target), self.line(stmt)
+        if spec:
+            self.facts.imports.append(ImportDef(module=spec, name=augmented, alias=augmented, line=line, kind="member", scope=scope, type_only=True))
+            self.facts.refs.append(RefSite(chain=(augmented,), line=line, scope=scope, context="type"))
+        for part in decl.named_children:
+            if part != target:
+                self.visit(part, scope, None)
 
     def on_ambient(self, node: Node, scope: str | None, class_scope: str | None, exported: bool, default: bool, decorators: list[Node]) -> None:
         if any(c.type == "statement_block" for c in node.named_children):  # `declare global { ... }`
@@ -541,24 +556,8 @@ class _Extractor(DecoratorWalk):
         return "name"
 
     def visit_identifier(self, node: Node, scope: str | None) -> None:
-        parent = node.parent
-        if parent is None:
-            return
-        pt = parent.type
-        if pt in _DECL_NAME_PARENTS:
-            if pt in _VALUE_PARENTS and parent.child_by_field_name("value") == node or pt in _DEFAULT_PARENTS and parent.child_by_field_name("right") == node:
-                pass  # `const a = b`, `(t = PRECISION)`, `{ t = PRECISION }`: b and PRECISION are reads
-            else:
-                return
-        if pt in ("assignment_expression", "augmented_assignment_expression") and parent.child_by_field_name("left") == node:
-            return
-        if pt == "update_expression":
-            return
-        if pt == "for_in_statement" and parent.child_by_field_name("left") == node:
-            return
-        if pt == "export_statement":
-            return
-        self.facts.refs.append(RefSite(chain=(self.text(node),), line=self.line(node), scope=scope, context=self._ctx(node)))
+        if node.parent is not None and not _binds(node, node.parent):
+            self.facts.refs.append(RefSite(chain=(self.text(node),), line=self.line(node), scope=scope, context=self._ctx(node)))
 
     def visit_jsx(self, node: Node, scope: str | None, class_scope: str | None) -> None:
         name = node.child_by_field_name("name")
@@ -918,13 +917,7 @@ class _Extractor(DecoratorWalk):
             return
         spec = self.require_spec(node)
         if spec is not None:
-            member = self._imported_member(node) if fn.type == "import" else None
-            if member is None:
-                self.facts.imports.append(ImportDef(module=spec, line=self.line(node), kind="side_effect", scope=scope))
-                return
-            local = f"import({spec}).{member}"  # no name binds it; this one cannot clash with a real one
-            self.facts.imports.append(ImportDef(module=spec, name=member, alias=local, line=self.line(node), kind="member", scope=scope))
-            self.facts.refs.append(RefSite(chain=(local,), line=self.line(node), scope=scope))
+            self._required(node, spec, fn.type == "import", scope)
             return
         chain = self.loose_chain_of(fn)
         if chain is not None:
@@ -947,6 +940,16 @@ class _Extractor(DecoratorWalk):
             self.visit(type_args, scope, class_scope)
         if args is not None:
             self.visit(args, scope, class_scope)
+
+    def _required(self, node: Node, spec: str, dynamic: bool, scope: str | None) -> None:
+        """`require('x')` or `import('x')` as an expression: runs x, and `(await import('x')).default` reads a member."""
+        member = self._imported_member(node) if dynamic else None
+        if member is None:
+            self.facts.imports.append(ImportDef(module=spec, line=self.line(node), kind="side_effect", scope=scope))
+            return
+        local = f"import({spec}).{member}"  # no name binds it; this one cannot clash with a real one
+        self.facts.imports.append(ImportDef(module=spec, name=member, alias=local, line=self.line(node), kind="member", scope=scope))
+        self.facts.refs.append(RefSite(chain=(local,), line=self.line(node), scope=scope))
 
     def _imported_member(self, call: Node) -> str | None:
         """`(await import('./x')).default`: the member of the dynamically imported module that is read on the spot."""
@@ -1022,10 +1025,7 @@ class _Extractor(DecoratorWalk):
 
     def finish(self) -> None:
         self._merge_declarations()
-        # `export { X }` / `export default X` of a name defined here publishes X; it does not use it. (Of an imported
-        # name it passes the import on, so that reference stays.)
-        local = {d.name for d in self.facts.defs if d.parent_qualname is None} - {self.module_value}
-        self.facts.refs[:] = [r for r in self.facts.refs if not (r.context == "export" and r.chain[0] in local)]
+        self._drop_publishing_refs()
         if ".config." in Path(self.facts.rel).name:
             # `setupFiles: ['./setupTests.ts']`: a tool config names files the tool loads; they are used, by path
             for m in _CONFIG_PATH.finditer(self.sf.text(self.sf.tree.root_node)):
@@ -1039,6 +1039,12 @@ class _Extractor(DecoratorWalk):
                 d.exported = True
                 d.attrs["default_export"] = True
 
+
+    def _drop_publishing_refs(self) -> None:
+        """`export { X }` / `export default X` of a name defined here publishes X; it does not use it. (Of an imported
+        name it passes the import on, so that reference stays; `module.exports = X` makes the module X, so it stays.)"""
+        local = {d.name for d in self.facts.defs if d.parent_qualname is None} - {self.module_value}
+        self.facts.refs[:] = [r for r in self.facts.refs if not (r.context == "export" and r.chain[0] in local)]
 
     def _merge_declarations(self) -> None:
         """TypeScript declaration merging: `interface Player` and `class Player` (or a function or namespace) are one

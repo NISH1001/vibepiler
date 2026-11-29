@@ -64,8 +64,7 @@ class BloatPass(Pass):
             if (m.language, m.dir) in reported:
                 continue  # pyproject.toml, requirements.txt and test_requirements.txt in one folder declare together
             reported.add((m.language, m.dir))
-            siblings = [o for o in manifests if o.language == m.language and (o.dir == m.dir or m.language == "javascript" and _hoists_to(o.dir, m.dir))]
-            declared = {k for o in siblings for k in self._declared(o)}
+            declared = {k for o in _declaring_for(manifests, m) for k in self._declared(o)}
             diags += self._undeclared(m, used, declared, inline, local_roots)
         return diags
 
@@ -240,9 +239,12 @@ def _inline_dependencies(program: Program) -> dict[str, set[str]]:
     return out
 
 
-def _hoists_to(ancestor: str, d: str) -> bool:
-    """A package.json above a nested one (a workspace root): its packages are hoisted, so the nested package can import them."""
-    return ancestor == "" or d.startswith(ancestor + "/")
+def _declaring_for(manifests: list, m) -> list:  # noqa: ANN001
+    """The manifests whose declarations m's files may import: those in m's folder (pyproject.toml beside
+    requirements.txt) and, for JavaScript, every package.json above it (a workspace root's packages are hoisted)."""
+    def above(d: str) -> bool:
+        return m.language == "javascript" and (d == "" or m.dir.startswith(d + "/"))
+    return [o for o in manifests if o.language == m.language and (o.dir == m.dir or above(o.dir))]
 
 
 def _local_roots(g) -> set[str]:  # noqa: ANN001
